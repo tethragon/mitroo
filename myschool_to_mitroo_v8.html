@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Επεξεργασία Βαθμολογίας Μαθητών</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            color: #111;
+        }
+        .controls {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .controls label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .controls select, .controls input[type="file"] {
+            margin-bottom: 15px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        /* Στυλ για το Hint του MySchool */
+        .myschool-hint {
+            font-size: 12px;
+            color: #555;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 8px 12px;
+            margin-top: -5px;
+            margin-bottom: 15px;
+            border-radius: 0 4px 4px 0;
+            font-style: italic;
+        }
+        .checkbox-group {
+            margin: 15px 0;
+            padding: 12px;
+            background: #f0f4f8;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .checkbox-group label {
+            margin-right: 15px;
+            font-weight: normal;
+        }
+        .sub-options {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #ccc;
+        }
+        button {
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 5px;
+            transition: background 0.2s;
+        }
+        #resetBtn { background-color: #6c757d; }
+        #resetBtn:hover { background-color: #5a6268; }
+        
+        #exportBtn { background-color: #28a745; display: none; }
+        #exportBtn:hover { background-color: #1e7e34; }
+        
+        #printBtn { background-color: #17a2b8; display: none; }
+        #printBtn:hover { background-color: #138496; }
+        
+        .dynamic-pdf-header {
+            background-color: #e9ecef;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 5px solid #343a40;
+            display: none;
+        }
+        .dynamic-pdf-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #212529;
+        }
+        .dynamic-pdf-header p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #495057;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 7px 5px;
+            text-align: center;
+        }
+        th {
+            background-color: #343a40;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        td.text-left {
+            text-align: left;
+            padding-left: 8px;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tbody tr:hover {
+            background-color: #e8f0fe;
+        }
+        .student-divider {
+            border-bottom: 2px solid #6c757d;
+        }
+
+        .fraction {
+            display: inline-block;
+            font-size: 0.85em;
+            padding-left: 2px;
+        }
+        .fraction sup {
+            font-size: 0.75em;
+            vertical-align: super;
+        }
+        .fraction sub {
+            font-size: 0.75em;
+            vertical-align: sub;
+        }
+
+        /* --- CSS ΓΙΑ ΕΚΤΥΠΩΣΗ / ΑΠΟΘΗΚΕΥΣΗ ΣΕ PDF --- */
+        @media print {
+            body {
+                background-color: white;
+                margin: 0;
+                padding: 0;
+                font-size: 11px;
+            }
+            .controls, h1 {
+                display: none !important;
+            }
+            .dynamic-pdf-header {
+                display: block !important;
+                background-color: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            table {
+                width: 100%;
+                box-shadow: none;
+                page-break-inside: auto;
+            }
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            th {
+                background-color: #343a40 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            tbody tr:nth-child(even) {
+                background-color: #f8f9fa !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            td {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 10mm 8mm 10mm 8mm;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Επεξεργασία Έλεγχων Προόδου (CSV)</h1>
+
+    <div class="controls">
+        <label for="csvFileInput">1. Ανέβασε το αρχείο CSV:</label>
+        <input type="file" id="csvFileInput" accept=".csv"><br>
+        
+        <div class="myschool-hint">
+            <strong>ℹ️ Οδηγία MySchool:</strong> Το αρχείο δημιουργείται από: ΑΝΑΦΟΡΕΣ &rarr; Αναφορές Μαθητών &rarr; Βαθμοί &rarr; Έλεγχος Προόδου &rarr; Επιλογή Τάξης &rarr; Προσθήκη Μ.Ο. στα πρόσθετα κριτήρια &rarr; Προεπισκόπηση &rarr; Save as CSV.
+        </div>
+
+        <label for="encodingSelect">2. Κωδικοποίηση (Encoding):</label>
+        <select id="encodingSelect">
+            <option value="windows-1253">Ελληνικά (Windows-1253) - Προεπιλογή για σχολικά συστήματα</option>
+            <option value="utf-8">UTF-8</option>
+        </select><br>
+
+        <div class="checkbox-group">
+            <label><strong>3. Επίλεξε Περιόδους προς εμφάνιση:</strong></label>
+            <input type="checkbox" id="termA" value="A"> <label for="termA">Α' Τρίμηνο</label>
+            <input type="checkbox" id="termB" value="B"> <label for="termB">Β' Τρίμηνο</label>
+            <input type="checkbox" id="termC" value="C" checked> <label for="termC">Γ' Τρίμηνο</label>
+            <input type="checkbox" id="termMO" value="MO" checked> <label for="termMO">Μέσος Όρος (Γ.Μ.Ο.)</label>
+            
+            <div class="sub-options" id="fractionalMoContainer" style="display: none;">
+                <input type="checkbox" id="calcFractionalMO" checked> 
+                <label for="calcFractionalMO"><strong>Επιπλέον:</strong> Υπολογισμός Κλασματικού Μ.Ο. (για αριθμητική βαθμολογία Ε'-ΣΤ')</label>
+            </div>
+        </div>
+
+        <div class="checkbox-group" id="sectionFiltersContainer" style="display: none;"></div>
+
+        <button id="resetBtn">Επαναφορά Σελίδας</button>
+        <button id="exportBtn">Εξαγωγή σε νέο CSV (Excel)</button>
+        <button id="printBtn">Αποθήκευση σε PDF (A4 Landscape)</button>
+    </div>
+
+    <div class="dynamic-pdf-header" id="pdfHeaderBlock">
+        <h2 id="pdfHeaderTitle">Κατάσταση Βαθμολογίας Μαθητών</h2>
+        <p id="pdfHeaderDetails"></p>
+    </div>
+
+    <div id="tableContainer"></div>
+
+    <script>
+        let studentsData = [];
+        let coursesList = [];
+        let sectionsList = [];
+        let currentGradeClass = ""; 
+        let isNumericalGrading = false; 
+
+        function loadFileAndRenderAll() {
+            const fileInput = document.getElementById('csvFileInput');
+            if (!fileInput.files.length) return;
+
+            const file = fileInput.files[0];
+            const encoding = document.getElementById('encodingSelect').value;
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const text = e.target.result;
+                parseCSVText(text);         
+                renderSectionFilters();     
+                renderTable();              
+            };
+            reader.readAsText(file, encoding);
+        }
+
+        document.getElementById('csvFileInput').addEventListener('change', loadFileAndRenderAll);
+        document.getElementById('encodingSelect').addEventListener('change', loadFileAndRenderAll);
+
+        document.getElementById('termA').addEventListener('change', renderTable);
+        document.getElementById('termB').addEventListener('change', renderTable);
+        document.getElementById('termC').addEventListener('change', renderTable);
+        document.getElementById('termMO').addEventListener('change', renderTable);
+        document.getElementById('calcFractionalMO').addEventListener('change', renderTable);
+
+        document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+        document.getElementById('printBtn').addEventListener('click', () => { window.print(); });
+        document.getElementById('resetBtn').addEventListener('click', () => { location.reload(); });
+
+        function parseCSVText(text) {
+            const lines = text.split(/\r?\n/);
+            studentsData = [];
+            coursesList = [];
+            currentGradeClass = ""; 
+            let sectionsSet = new Set();
+            
+            let currentStudent = null;
+            let coursesSet = new Set();
+            let isReadingCourses = false;
+
+            for (let i = 0; i < lines.length; i++) {
+                let cols = lines[i].split(';');
+                let rawCol0 = cols[0] ? cols[0].replace(/"/g, '').trim() : '';
+                let lowerCol0 = rawCol0.toLowerCase();
+
+                if (lowerCol0.includes('αρ. μητρώου')) {
+                    if (currentStudent) studentsData.push(currentStudent);
+                    currentStudent = { 
+                        am: cols[1] ? cols[1].replace(/"/g, '').trim() : '', 
+                        surname: '', 
+                        name: '', 
+                        section: '',
+                        grades: {} 
+                    };
+                } else if (lowerCol0.includes('επώνυμο μαθητή')) {
+                    if(currentStudent) currentStudent.surname = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                } else if (lowerCol0.includes('όνομα μαθητή')) {
+                    if(currentStudent) currentStudent.name = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                } else if (lowerCol0.includes('τάξη εγγραφής')) {
+                    let cls = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                    if (cls) currentGradeClass = cls; 
+                } else if (lowerCol0.startsWith('τμήμα')) { 
+                    if(currentStudent) {
+                        let sec = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                        currentStudent.section = sec;
+                        if (sec) sectionsSet.add(sec);
+                    }
+                } else if (lowerCol0 === 'μάθημα' || lowerCol0.startsWith('μάθημα')) {
+                    isReadingCourses = true;
+                } else if (lowerCol0.includes('σύνολο απουσιών') || lowerCol0.includes('υπεύθυνος') || lowerCol0.includes('στοιχεία μαθητή')) {
+                    isReadingCourses = false;
+                } else if (isReadingCourses && rawCol0 !== '') {
+                    let courseName = rawCol0;
+                    
+                    if (courseName.includes('Κοινωνική και Πολιτική Αγωγή')) {
+                        courseName = 'ΚΠΑ';
+                    } else if (courseName.includes('Τεχνολογίες της Πληροφορίας')) {
+                        courseName = 'ΤΠΕ';
+                    } else if (courseName.includes('Αισθητική Αγωγή')) {
+                        courseName = 'Αισθητική Αγωγή';
+                    }
+
+                    if(!coursesSet.has(courseName)) {
+                        coursesSet.add(courseName);
+                        coursesList.push(courseName);
+                    }
+                    
+                    if(currentStudent) {
+                        currentStudent.grades[courseName] = {
+                            'A': cols[1] ? cols[1].replace(/"/g, '').trim() : '',
+                            'B': cols[3] ? cols[3].replace(/"/g, '').trim() : '',
+                            'C': cols[5] ? cols[5].replace(/"/g, '').trim() : '',
+                            'MO': cols[7] ? cols[7].replace(/"/g, '').trim() : ''
+                        };
+                    }
+                }
+            }
+            if (currentStudent) {
+                studentsData.push(currentStudent);
+            }
+
+            sectionsList = Array.from(sectionsSet).sort();
+
+            let hasNumbers = false;
+            studentsData.forEach(student => {
+                for (let course in student.grades) {
+                    for (let term in student.grades[course]) {
+                        let val = student.grades[course][term];
+                        if (val && !isNaN(parseInt(val, 10))) {
+                            hasNumbers = true;
+                            break;
+                        }
+                    }
+                    if (hasNumbers) break;
+                }
+            });
+            isNumericalGrading = hasNumbers;
+
+            const fracContainer = document.getElementById('fractionalMoContainer');
+            if (isNumericalGrading) {
+                fracContainer.style.display = 'block';
+            } else {
+                fracContainer.style.display = 'none';
+                document.getElementById('calcFractionalMO').checked = false; 
+            }
+
+            const langOrder = ["Αγγλικά", "Γαλλικά", "Γερμανικά"];
+            const originalIndices = new Map(coursesList.map((course, index) => [course, index]));
+            
+            coursesList.sort((a, b) => {
+                let catA = langOrder.includes(a) ? 2 : (a === "Αισθητική Αγωγή" ? 3 : 1);
+                let catB = langOrder.includes(b) ? 2 : (b === "Αισθητική Αγωγή" ? 3 : 1);
+                
+                if (catA !== catB) return catA - catB;
+                if (catA === 2) return langOrder.indexOf(a) - langOrder.indexOf(b);
+                return originalIndices.get(a) - originalIndices.get(b);
+            });
+        }
+
+        function renderSectionFilters() {
+            const container = document.getElementById('sectionFiltersContainer');
+            if (sectionsList.length === 0) {
+                container.innerHTML = '';
+                container.style.display = 'none';
+                return;
+            }
+            container.style.display = 'block';
+            
+            let html = '<label><strong>4. Φιλτράρισμα βάσει Τμήματος:</strong></label><br><div style="margin-top: 5px;">';
+            html += '<input type="checkbox" id="selectAllSections" checked> <label for="selectAllSections" style="font-weight: bold; margin-right: 15px;"><em>Όλα</em></label>';
+            
+            sectionsList.forEach((sec, idx) => {
+                html += `<input type="checkbox" class="section-checkbox" value="${sec}" checked id="sec_${idx}"> <label for="sec_${idx}" style="margin-right: 15px;">${sec}</label> `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+
+            const selectAllBox = document.getElementById('selectAllSections');
+            const secBoxes = document.querySelectorAll('.section-checkbox');
+
+            selectAllBox.addEventListener('change', function() {
+                secBoxes.forEach(cb => cb.checked = selectAllBox.checked);
+                renderTable(); 
+            });
+
+            secBoxes.forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const allChecked = Array.from(secBoxes).every(c => c.checked);
+                    selectAllBox.checked = allChecked;
+                    renderTable(); 
+                });
+            });
+        }
+
+        function getGradeStyle(grade) {
+            if (!grade) return '';
+            let val = grade.trim().toUpperCase();
+
+            if (val === 'Β' || val === 'B') {
+                return 'background-color: #fff3cd !important; color: #856404; font-weight: bold;';
+            }
+            if (val === 'Γ' || val === 'C') {
+                return 'background-color: #f8d7da !important; color: #721c24; font-weight: bold;';
+            }
+
+            let num = parseInt(val, 10);
+            if (!isNaN(num)) {
+                if (num === 5) return 'background-color: #f8cecc !important; font-weight: bold;';
+                if (num === 6) return 'background-color: #fde5d4 !important; font-weight: bold;';
+                if (num === 7) return 'background-color: #fff2cc !important; font-weight: bold;';
+                if (num === 8) return 'background-color: #d5e8d4 !important; font-weight: bold;';
+                if (num === 9) return 'background-color: #b1dfbb !important; font-weight: bold;';
+            }
+            return '';
+        }
+
+        function getSelectedTerms() {
+            let terms = [];
+            if (document.getElementById('termA').checked) terms.push({ key: 'A', label: "Α' Τρίμηνο" });
+            if (document.getElementById('termB').checked) terms.push({ key: 'B', label: "Β' Τρίμηνο" });
+            if (document.getElementById('termC').checked) terms.push({ key: 'C', label: "Γ' Τρίμηνο" });
+            if (document.getElementById('termMO').checked) terms.push({ key: 'MO', label: "Μ.Ο." });
+            return terms;
+        }
+
+        function renderTable() {
+            if (studentsData.length === 0) return;
+
+            const terms = getSelectedTerms();
+            const showFractional = document.getElementById('calcFractionalMO').checked;
+            const hasMOSelected = terms.some(t => t.key === 'MO');
+            const displayFractionalColumn = isNumericalGrading && showFractional && hasMOSelected;
+            
+            let selectedSections = [];
+            const secBoxes = document.querySelectorAll('.section-checkbox');
+            secBoxes.forEach(box => {
+                if (box.checked) selectedSections.push(box.value);
+            });
+
+            if (terms.length === 0) {
+                document.getElementById('tableContainer').innerHTML = '<p style="color:red; font-weight:bold; text-align:center; margin-top:20px;">Παρακαλώ επιλέξτε τουλάχιστον μία περίοδο (Βήμα 3).</p>';
+                document.getElementById('pdfHeaderBlock').style.display = 'none';
+                document.getElementById('exportBtn').style.display = 'none';
+                document.getElementById('printBtn').style.display = 'none';
+                return;
+            }
+
+            if (sectionsList.length > 0 && selectedSections.length === 0) {
+                document.getElementById('tableContainer').innerHTML = '<p style="color:red; font-weight:bold; text-align:center; margin-top:20px;">Παρακαλώ επιλέξτε τουλάχιστον ένα τμήμα από τις επιλογές.</p>';
+                document.getElementById('pdfHeaderBlock').style.display = 'none';
+                document.getElementById('exportBtn').style.display = 'none';
+                document.getElementById('printBtn').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('pdfHeaderBlock').style.display = 'block';
+            document.getElementById('pdfHeaderTitle').innerText = `Κατάσταση Βαθμολογίας Μαθητών - Τάξη ${currentGradeClass || '-'}`;
+            
+            let sectionsTxt = (selectedSections.length === sectionsList.length) ? "Όλα τα τμήματα" : selectedSections.join(', ');
+            let periodsTxt = terms.map(t => t.label).join(' & ');
+            document.getElementById('pdfHeaderDetails').innerHTML = `<strong>Τμήμα(τα):</strong> ${sectionsTxt} | <strong>Περίοδος Εμφάνισης:</strong> ${periodsTxt}`;
+
+            let html = '<table id="resultsTable"><thead><tr>';
+            html += '<th>Α/Α</th>';
+            html += '<th>Αρ. Μητρώου</th>';
+            html += '<th class="text-left">Επώνυμο</th>';
+            html += '<th class="text-left">Όνομα</th>';
+            
+            if (terms.length > 1) {
+                html += '<th>Περίοδος</th>';
+            }
+
+            coursesList.forEach(course => {
+                html += `<th>${course}</th>`;
+            });
+
+            if (displayFractionalColumn) {
+                html += '<th>Κλασματικός Μ.Ο.</th>';
+            }
+
+            html += '</tr></thead><tbody>';
+
+            let aa = 1;
+            studentsData.forEach(student => {
+                if (sectionsList.length > 0 && !selectedSections.includes(student.section)) {
+                    return; 
+                }
+
+                terms.forEach((termObj, index) => {
+                    let rowClass = (index === terms.length - 1) ? 'student-divider' : '';
+                    
+                    html += `<tr class="${rowClass}">`;
+                    html += `<td>${aa}</td>`;
+                    html += `<td>${student.am}</td>`;
+                    html += `<td class="text-left">${student.surname}</td>`;
+                    html += `<td class="text-left">${student.name}</td>`;
+                    
+                    if (terms.length > 1) {
+                        html += `<td><strong>${termObj.label}</strong></td>`;
+                    }
+
+                    coursesList.forEach(course => {
+                        let grade = student.grades[course] ? student.grades[course][termObj.key] : '';
+                        let style = getGradeStyle(grade);
+                        html += `<td style="${style}">${grade}</td>`;
+                    });
+
+                    if (displayFractionalColumn) {
+                        let fractionalMOStr = '';
+                        
+                        if (termObj.key === 'MO') {
+                            let sum = 0;
+                            let isNumerical = false;
+
+                            coursesList.forEach(course => {
+                                if (course !== 'Αισθητική Αγωγή') {
+                                    let grade = student.grades[course] ? student.grades[course]['MO'] : '';
+                                    if (grade) {
+                                        let num = parseInt(grade.trim(), 10);
+                                        if (!isNaN(num)) {
+                                            sum += num;
+                                            isNumerical = true;
+                                        }
+                                    }
+                                }
+                            });
+
+                            if (isNumerical) {
+                                let denom = 13;
+                                let quotient = Math.floor(sum / denom);
+                                let remainder = sum % denom;
+                                
+                                if (remainder === 0) {
+                                    fractionalMOStr = `<strong>${quotient}</strong>`;
+                                } else {
+                                    fractionalMOStr = `<strong>${quotient} <span class="fraction"><sup>${remainder}</sup>&frasl;<sub>${denom}</sub></span></strong>`;
+                                }
+                            }
+                        }
+                        html += `<td>${fractionalMOStr}</td>`;
+                    }
+                    
+                    html += '</tr>';
+                });
+                aa++;
+            });
+
+            html += '</tbody></table>';
+
+            document.getElementById('tableContainer').innerHTML = html;
+            document.getElementById('exportBtn').style.display = 'inline-block';
+            document.getElementById('printBtn').style.display = 'inline-block';
+        }
+
+        function exportToCSV() {
+            const table = document.getElementById('resultsTable');
+            if (!table) return;
+
+            let csvContent = "\uFEFF"; 
+            const rows = table.querySelectorAll("tr");
+
+            for (let i = 0; i < rows.length; i++) {
+                let row = [], cols = rows[i].querySelectorAll("td, th");
+                
+                for (let j = 0; j < cols.length; j++) {
+                    let data = cols[j].innerText.replace(/"/g, '""'); 
+                    row.push('"' + data + '"');
+                }
+                csvContent += row.join(";") + "\r\n"; 
+            }
+
+            let selectedSections = [];
+            const secBoxes = document.querySelectorAll('.section-checkbox');
+            secBoxes.forEach(box => {
+                if (box.checked) selectedSections.push(box.value);
+            });
+
+            let sectionSlug = "";
+            if (sectionsList.length > 0) {
+                if (selectedSections.length === sectionsList.length) {
+                    sectionSlug = "ΟΛΑ";
+                } else {
+                    sectionSlug = selectedSections.join('_');
+                }
+            }
+
+            let classText = currentGradeClass ? `Τάξη_${currentGradeClass}` : "Μαθητές";
+            let finalFilename = `βαθμολογία_${classText}_${sectionSlug}.csv`;
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", finalFilename); 
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
