@@ -542,7 +542,8 @@
                             let isNumerical = false;
 
                             coursesList.forEach(course => {
-                                if (course !== 'Αισθητική Αγωγή') {
+                                // ΑΛΛΑΓΗ 1: Εξαιρούμε τα "Εικαστικά" και τη "Μουσική" από το άθροισμα (αφήνοντας την "Αισθητική Αγωγή")
+                                if (course !== 'Εικαστικά' && course !== 'Μουσική') {
                                     let grade = student.grades[course] ? student.grades[course]['MO'] : '';
                                     if (grade) {
                                         let num = parseInt(grade.trim(), 10);
@@ -555,7 +556,8 @@
                             });
 
                             if (isNumerical) {
-                                let denom = 13;
+                                // ΑΛΛΑΓΗ 2: Ο παρονομαστής αλλάζει από 13 σε 12
+                                let denom = 12;
                                 let quotient = Math.floor(sum / denom);
                                 let remainder = sum % denom;
                                 
