@@ -11,9 +11,7 @@
             background-color: #f9f9f9;
             color: #333;
         }
-        h1 {
-            color: #111;
-        }
+        h1 { color: #111; }
         .controls {
             background: #fff;
             padding: 20px;
@@ -21,17 +19,57 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             margin-bottom: 20px;
         }
-        .controls label {
-            margin-right: 10px;
-            font-weight: bold;
-        }
-        .controls select, .controls input[type="file"] {
+        .controls label { margin-right: 10px; font-weight: bold; }
+        .controls select {
             margin-bottom: 15px;
             padding: 6px;
             border: 1px solid #ccc;
             border-radius: 4px;
         }
-        /* Στυλ για το Hint του MySchool */
+
+        /* ========== DROP ZONE ========== */
+        .drop-zone {
+            border: 2px dashed #90a4ae;
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            background: #f8fafc;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            margin: 10px 0 15px 0;
+        }
+        .drop-zone:hover { border-color: #64b5f6; background: #f1f8ff; }
+        .drop-zone.dragover {
+            border-color: #1976d2;
+            background: #e3f2fd;
+            transform: scale(1.01);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+        }
+        .drop-zone.has-file {
+            border-color: #43a047;
+            border-style: solid;
+            background: #e8f5e9;
+        }
+        .drop-zone-content svg { color: #607d8b; margin-bottom: 8px; }
+        .drop-zone.has-file .drop-zone-content svg { color: #2e7d32; }
+        .drop-title { font-size: 1rem; font-weight: 600; color: #37474f; margin: 6px 0 2px; }
+        .drop-subtitle { color: #78909c; margin: 4px 0; font-size: 0.9rem; }
+        .btn-browse {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 7px 18px;
+            background: #1976d2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-browse:hover { background: #1565c0; }
+        .drop-zone.has-file .btn-browse { background: #43a047; }
+        .drop-zone.has-file .btn-browse:hover { background: #388e3c; }
+
         .myschool-hint {
             font-size: 12px;
             color: #555;
@@ -50,10 +88,7 @@
             border-radius: 5px;
             border-left: 4px solid #007bff;
         }
-        .checkbox-group label {
-            margin-right: 15px;
-            font-weight: normal;
-        }
+        .checkbox-group label { margin-right: 15px; font-weight: normal; }
         .sub-options {
             margin-top: 8px;
             padding-top: 8px;
@@ -72,13 +107,33 @@
         }
         #resetBtn { background-color: #6c757d; }
         #resetBtn:hover { background-color: #5a6268; }
-        
         #exportBtn { background-color: #28a745; display: none; }
         #exportBtn:hover { background-color: #1e7e34; }
-        
         #printBtn { background-color: #17a2b8; display: none; }
         #printBtn:hover { background-color: #138496; }
-        
+
+        #aristouxoiBtn {
+            background-color: #f59e0b;
+            color: #1a1a1a;
+            display: none;
+            border: 2px solid #d97706;
+        }
+        #aristouxoiBtn svg {
+            vertical-align: middle;
+            margin-right: 5px;
+            margin-top: -2px;
+        }
+        #aristouxoiBtn:hover:not(:disabled) {
+            background-color: #d97706;
+            color: white;
+        }
+        #aristouxoiBtn:disabled {
+            background-color: #d1d5db;
+            color: #6b7280;
+            border-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
         .dynamic-pdf-header {
             background-color: #e9ecef;
             padding: 12px;
@@ -87,16 +142,8 @@
             border-left: 5px solid #343a40;
             display: none;
         }
-        .dynamic-pdf-header h2 {
-            margin: 0;
-            font-size: 18px;
-            color: #212529;
-        }
-        .dynamic-pdf-header p {
-            margin: 5px 0 0 0;
-            font-size: 13px;
-            color: #495057;
-        }
+        .dynamic-pdf-header h2 { margin: 0; font-size: 18px; color: #212529; }
+        .dynamic-pdf-header p { margin: 5px 0 0 0; font-size: 13px; color: #495057; }
 
         table {
             width: 100%;
@@ -116,61 +163,119 @@
             position: sticky;
             top: 0;
         }
-        td.text-left {
-            text-align: left;
-            padding-left: 8px;
-        }
-        
-        tbody tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
-        tbody tr:hover {
-            background-color: #e8f0fe;
-        }
-        .student-divider {
-            border-bottom: 2px solid #6c757d;
-        }
+        td.text-left { text-align: left; padding-left: 8px; }
+        tbody tr:nth-child(even) { background-color: #f8f9fa; }
+        tbody tr:hover { background-color: #e8f0fe; }
+        .student-divider { border-bottom: 2px solid #6c757d; }
 
-        .fraction {
+        .pill-fraction {
             display: inline-block;
-            font-size: 0.85em;
-            padding-left: 2px;
-        }
-        .fraction sup {
-            font-size: 0.75em;
-            vertical-align: super;
-        }
-        .fraction sub {
-            font-size: 0.75em;
-            vertical-align: sub;
+            background: #fff59d;
+            border: 1.5px solid #f57c00;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-weight: bold;
+            color: #1a1a1a;
+            font-size: 1em;
+            margin-left: 4px;
+            white-space: nowrap;
         }
 
-        /* --- CSS ΓΙΑ ΕΚΤΥΠΩΣΗ / ΑΠΟΘΗΚΕΥΣΗ ΣΕ PDF --- */
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        .modal-header h2 svg { margin-right: 8px; flex-shrink: 0; }
+        .header-badges {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .section-badge, .count-badge {
+            background: rgba(255,255,255,0.25);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.4);
+            white-space: nowrap;
+        }
+        .modal-body {
+            padding: 15px 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .modal-body table { font-size: 13px; box-shadow: none; }
+        .modal-body th { background-color: #d97706; font-size: 12px; }
+        .modal-body tbody tr:nth-child(even) { background-color: #fef3c7; }
+        .modal-info {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 10px;
+            font-style: italic;
+            text-align: center;
+        }
+        .modal-footer {
+            padding: 12px 20px;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .modal-footer button { margin: 0; font-size: 13px; padding: 8px 16px; }
+        #modalCloseBtn { background-color: #6c757d; }
+        #modalCloseBtn:hover { background-color: #5a6268; }
+        #modalCopyBtn { background-color: #0d9488; }
+        #modalCopyBtn:hover { background-color: #0f766e; }
+        .copy-success { background-color: #16a34a !important; }
+
         @media print {
-            body {
-                background-color: white;
-                margin: 0;
-                padding: 0;
-                font-size: 11px;
-            }
-            .controls, h1 {
-                display: none !important;
-            }
+            body { background-color: white; margin: 0; padding: 0; font-size: 11px; }
+            .controls, h1, .modal-overlay { display: none !important; }
             .dynamic-pdf-header {
                 display: block !important;
                 background-color: #f0f0f0 !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            table {
-                width: 100%;
-                box-shadow: none;
-                page-break-inside: auto;
-            }
-            tr {
-                page-break-inside: avoid;
-                page-break-after: auto;
-            }
+            table { width: 100%; box-shadow: none; page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
             th {
                 background-color: #343a40 !important;
                 color: white !important;
@@ -183,6 +288,12 @@
                 print-color-adjust: exact !important;
             }
             td {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .pill-fraction {
+                background: #fff176 !important;
+                border-width: 2px;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -199,8 +310,21 @@
     <h1>Επεξεργασία Έλεγχων Προόδου (CSV)</h1>
 
     <div class="controls">
-        <label for="csvFileInput">1. Ανέβασε το αρχείο CSV:</label>
-        <input type="file" id="csvFileInput" accept=".csv"><br>
+        <label>1. Ανέβασε το αρχείο CSV:</label>
+
+        <div id="dropZone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg id="dropIcon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p class="drop-title" id="dropTitle">Σύρε εδώ το αρχείο CSV</p>
+                <p class="drop-subtitle">ή</p>
+                <label for="csvFileInput" class="btn-browse" id="btnBrowse">Επίλεξε αρχείο</label>
+            </div>
+        </div>
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
         
         <div class="myschool-hint">
             <strong>ℹ️ Οδηγία MySchool:</strong> Το αρχείο δημιουργείται από: ΑΝΑΦΟΡΕΣ &rarr; Αναφορές Μαθητών &rarr; Βαθμοί &rarr; Έλεγχος Προόδου &rarr; Επιλογή Τάξης &rarr; Προσθήκη Μ.Ο. στα πρόσθετα κριτήρια &rarr; Προεπισκόπηση &rarr; Save as CSV.
@@ -230,6 +354,12 @@
         <button id="resetBtn">Επαναφορά Σελίδας</button>
         <button id="exportBtn">Εξαγωγή σε νέο CSV (Excel)</button>
         <button id="printBtn">Αποθήκευση σε PDF (A4 Landscape)</button>
+        <button id="aristouxoiBtn" disabled title="Διαθέσιμο μόνο για αριθμητική βαθμολογία (Ε'-ΣΤ' τάξεις)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+            </svg>
+            Εμφάνιση Αριστούχων για Σημαία
+        </button>
     </div>
 
     <div class="dynamic-pdf-header" id="pdfHeaderBlock">
@@ -239,6 +369,32 @@
 
     <div id="tableContainer"></div>
 
+    <!-- ========== MODAL ========== -->
+    <div class="modal-overlay" id="aristouxoiModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                    </svg>
+                    Αριστούχοι για Σημαία
+                </h2>
+                <div class="header-badges">
+                    <span class="section-badge" id="aristouxoiModalSection"></span>
+                    <span class="count-badge" id="aristouxoiModalCount">0 μαθητές</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="aristouxoiModalBody"></div>
+                <p class="modal-info">Εμφανίζονται οι μαθητές με τις υψηλότερες βαθμολογίες (τουλάχιστον 7). Σε περίπτωση ισοβαθμίας περιλαμβάνονται όλοι οι ισοβαθμούντες. Ο Κλασματικός Μ.Ο. υπολογίζεται μόνο από τα μαθήματα στα οποία ο μαθητής έχει βαθμό.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCopyBtn">📋 Αντιγραφή σε Clipboard</button>
+                <button id="modalCloseBtn">Κλείσιμο</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         let studentsData = [];
         let coursesList = [];
@@ -246,11 +402,49 @@
         let currentGradeClass = ""; 
         let isNumericalGrading = false; 
 
-        function loadFileAndRenderAll() {
-            const fileInput = document.getElementById('csvFileInput');
-            if (!fileInput.files.length) return;
+        let currentAristouxoi = [];
+        let currentAristouxoiSection = "";
 
-            const file = fileInput.files[0];
+        const dropZone    = document.getElementById('dropZone');
+        const fileInput   = document.getElementById('csvFileInput');
+        const dropTitle   = document.getElementById('dropTitle');
+        const dropIcon    = document.getElementById('dropIcon');
+        const btnBrowse   = document.getElementById('btnBrowse');
+
+        const ICON_UPLOAD = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>';
+        const ICON_CHECK  = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+
+        function isCSV(file) {
+            if (!file) return false;
+            const name = file.name.toLowerCase();
+            return name.endsWith('.csv') ||
+                   file.type === 'text/csv' ||
+                   file.type === 'application/vnd.ms-excel' ||
+                   file.type === '';
+        }
+
+        function resetDropZoneUI() {
+            dropZone.classList.remove('has-file');
+            dropTitle.textContent = 'Σύρε εδώ το αρχείο CSV';
+            btnBrowse.textContent = 'Επίλεξε αρχείο';
+            dropIcon.innerHTML = ICON_UPLOAD;
+        }
+
+        function setDropZoneFileUI(fileName) {
+            dropZone.classList.add('has-file');
+            dropTitle.textContent = '✓ ' + fileName;
+            btnBrowse.textContent = 'Αλλαγή αρχείου';
+            dropIcon.innerHTML = ICON_CHECK;
+        }
+
+        function handleFile(file) {
+            if (!isCSV(file)) {
+                alert('Παρακαλώ ανέβασε αρχείο CSV.\n\nΑρχείο που επιλέχθηκε: ' + (file ? file.name : '(κανένα)'));
+                resetDropZoneUI();
+                return;
+            }
+            setDropZoneFileUI(file.name);
+
             const encoding = document.getElementById('encodingSelect').value;
             const reader = new FileReader();
 
@@ -258,13 +452,43 @@
                 const text = e.target.result;
                 parseCSVText(text);         
                 renderSectionFilters();     
-                renderTable();              
+                renderTable();
+                updateAristouxoiBtnState();
+            };
+            reader.onerror = function() {
+                alert('Σφάλμα ανάγνωσης αρχείου.');
+                resetDropZoneUI();
             };
             reader.readAsText(file, encoding);
         }
 
-        document.getElementById('csvFileInput').addEventListener('change', loadFileAndRenderAll);
-        document.getElementById('encodingSelect').addEventListener('change', loadFileAndRenderAll);
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, function(e) {
+                e.preventDefault(); e.stopPropagation();
+                dropZone.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, function(e) {
+                e.preventDefault(); e.stopPropagation();
+                dropZone.classList.remove('dragover');
+            });
+        });
+        dropZone.addEventListener('drop', function(e) {
+            const file = e.dataTransfer.files[0];
+            if (file) handleFile(file);
+        });
+        ['dragover', 'drop'].forEach(evt => {
+            document.addEventListener(evt, function(e) { e.preventDefault(); });
+        });
+
+        document.getElementById('encodingSelect').addEventListener('change', function() {
+            if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+        });
 
         document.getElementById('termA').addEventListener('change', renderTable);
         document.getElementById('termB').addEventListener('change', renderTable);
@@ -276,13 +500,19 @@
         document.getElementById('printBtn').addEventListener('click', () => { window.print(); });
         document.getElementById('resetBtn').addEventListener('click', () => { location.reload(); });
 
+        document.getElementById('aristouxoiBtn').addEventListener('click', showAristouxoi);
+        document.getElementById('modalCloseBtn').addEventListener('click', closeAristouxoiModal);
+        document.getElementById('modalCopyBtn').addEventListener('click', copyAristouxoiToClipboard);
+        document.getElementById('aristouxoiModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAristouxoiModal();
+        });
+
         function parseCSVText(text) {
             const lines = text.split(/\r?\n/);
             studentsData = [];
             coursesList = [];
             currentGradeClass = ""; 
             let sectionsSet = new Set();
-            
             let currentStudent = null;
             let coursesSet = new Set();
             let isReadingCourses = false;
@@ -296,10 +526,7 @@
                     if (currentStudent) studentsData.push(currentStudent);
                     currentStudent = { 
                         am: cols[1] ? cols[1].replace(/"/g, '').trim() : '', 
-                        surname: '', 
-                        name: '', 
-                        section: '',
-                        grades: {} 
+                        surname: '', name: '', section: '', grades: {} 
                     };
                 } else if (lowerCol0.includes('επώνυμο μαθητή')) {
                     if(currentStudent) currentStudent.surname = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
@@ -320,20 +547,14 @@
                     isReadingCourses = false;
                 } else if (isReadingCourses && rawCol0 !== '') {
                     let courseName = rawCol0;
-                    
-                    if (courseName.includes('Κοινωνική και Πολιτική Αγωγή')) {
-                        courseName = 'ΚΠΑ';
-                    } else if (courseName.includes('Τεχνολογίες της Πληροφορίας')) {
-                        courseName = 'ΤΠΕ';
-                    } else if (courseName.includes('Αισθητική Αγωγή')) {
-                        courseName = 'Αισθητική Αγωγή';
-                    }
+                    if (courseName.includes('Κοινωνική και Πολιτική Αγωγή')) courseName = 'ΚΠΑ';
+                    else if (courseName.includes('Τεχνολογίες της Πληροφορίας')) courseName = 'ΤΠΕ';
+                    else if (courseName.includes('Αισθητική Αγωγή')) courseName = 'Αισθητική Αγωγή';
 
                     if(!coursesSet.has(courseName)) {
                         coursesSet.add(courseName);
                         coursesList.push(courseName);
                     }
-                    
                     if(currentStudent) {
                         currentStudent.grades[courseName] = {
                             'A': cols[1] ? cols[1].replace(/"/g, '').trim() : '',
@@ -344,9 +565,7 @@
                     }
                 }
             }
-            if (currentStudent) {
-                studentsData.push(currentStudent);
-            }
+            if (currentStudent) studentsData.push(currentStudent);
 
             sectionsList = Array.from(sectionsSet).sort();
 
@@ -355,10 +574,7 @@
                 for (let course in student.grades) {
                     for (let term in student.grades[course]) {
                         let val = student.grades[course][term];
-                        if (val && !isNaN(parseInt(val, 10))) {
-                            hasNumbers = true;
-                            break;
-                        }
+                        if (val && !isNaN(parseInt(val, 10))) { hasNumbers = true; break; }
                     }
                     if (hasNumbers) break;
                 }
@@ -375,11 +591,9 @@
 
             const langOrder = ["Αγγλικά", "Γαλλικά", "Γερμανικά"];
             const originalIndices = new Map(coursesList.map((course, index) => [course, index]));
-            
             coursesList.sort((a, b) => {
                 let catA = langOrder.includes(a) ? 2 : (a === "Αισθητική Αγωγή" ? 3 : 1);
                 let catB = langOrder.includes(b) ? 2 : (b === "Αισθητική Αγωγή" ? 3 : 1);
-                
                 if (catA !== catB) return catA - catB;
                 if (catA === 2) return langOrder.indexOf(a) - langOrder.indexOf(b);
                 return originalIndices.get(a) - originalIndices.get(b);
@@ -394,10 +608,8 @@
                 return;
             }
             container.style.display = 'block';
-            
             let html = '<label><strong>4. Φιλτράρισμα βάσει Τμήματος:</strong></label><br><div style="margin-top: 5px;">';
             html += '<input type="checkbox" id="selectAllSections" checked> <label for="selectAllSections" style="font-weight: bold; margin-right: 15px;"><em>Όλα</em></label>';
-            
             sectionsList.forEach((sec, idx) => {
                 html += `<input type="checkbox" class="section-checkbox" value="${sec}" checked id="sec_${idx}"> <label for="sec_${idx}" style="margin-right: 15px;">${sec}</label> `;
             });
@@ -410,28 +622,35 @@
             selectAllBox.addEventListener('change', function() {
                 secBoxes.forEach(cb => cb.checked = selectAllBox.checked);
                 renderTable(); 
+                updateAristouxoiBtnState();
             });
-
             secBoxes.forEach(cb => {
                 cb.addEventListener('change', function() {
                     const allChecked = Array.from(secBoxes).every(c => c.checked);
                     selectAllBox.checked = allChecked;
                     renderTable(); 
+                    updateAristouxoiBtnState();
                 });
             });
+        }
+
+        function updateAristouxoiBtnState() {
+            const btn = document.getElementById('aristouxoiBtn');
+            if (!isNumericalGrading) {
+                btn.style.display = 'none';
+                btn.disabled = true;
+                return;
+            }
+            btn.style.display = 'inline-block';
+            btn.disabled = false;
+            btn.title = 'Εμφάνιση των αριστούχων μαθητών για τη σημαία (απαιτεί επιλογή ενός τμήματος)';
         }
 
         function getGradeStyle(grade) {
             if (!grade) return '';
             let val = grade.trim().toUpperCase();
-
-            if (val === 'Β' || val === 'B') {
-                return 'background-color: #fff3cd !important; color: #856404; font-weight: bold;';
-            }
-            if (val === 'Γ' || val === 'C') {
-                return 'background-color: #f8d7da !important; color: #721c24; font-weight: bold;';
-            }
-
+            if (val === 'Β' || val === 'B') return 'background-color: #fff3cd !important; color: #856404; font-weight: bold;';
+            if (val === 'Γ' || val === 'C') return 'background-color: #f8d7da !important; color: #721c24; font-weight: bold;';
             let num = parseInt(val, 10);
             if (!isNaN(num)) {
                 if (num === 5) return 'background-color: #f8cecc !important; font-weight: bold;';
@@ -452,6 +671,41 @@
             return terms;
         }
 
+        /* ========== ΝΕΑ ΛΟΓΙΚΗ: Υπολογισμός με ΔΥΝΑΜΙΚΟ παρονομαστή ========== */
+        function calculateStudentSum(student) {
+            let sum = 0, count = 0;
+            coursesList.forEach(course => {
+                if (course !== 'Εικαστικά' && course !== 'Μουσική') {
+                    const grade = student.grades[course] ? student.grades[course]['MO'] : '';
+                    if (grade && grade.trim() !== '') {
+                        const num = parseInt(grade.trim(), 10);
+                        if (!isNaN(num)) {
+                            sum += num;
+                            count++;
+                        }
+                    }
+                }
+            });
+            return { sum, count };
+        }
+
+        function formatFractionalMO(sum, count) {
+            if (count === 0) return '';
+            const quotient = Math.floor(sum / count);
+            const remainder = sum % count;
+            if (remainder === 0) return `${quotient}`;
+            return `${quotient} <span class="pill-fraction">${remainder}/${count}</span>`;
+        }
+
+        function formatFractionalMOPlain(sum, count) {
+            if (count === 0) return '';
+            const quotient = Math.floor(sum / count);
+            const remainder = sum % count;
+            if (remainder === 0) return `${quotient}`;
+            return `${quotient} ${remainder}/${count}`;
+        }
+        /* ================================================================== */
+
         function renderTable() {
             if (studentsData.length === 0) return;
 
@@ -462,9 +716,7 @@
             
             let selectedSections = [];
             const secBoxes = document.querySelectorAll('.section-checkbox');
-            secBoxes.forEach(box => {
-                if (box.checked) selectedSections.push(box.value);
-            });
+            secBoxes.forEach(box => { if (box.checked) selectedSections.push(box.value); });
 
             if (terms.length === 0) {
                 document.getElementById('tableContainer').innerHTML = '<p style="color:red; font-weight:bold; text-align:center; margin-top:20px;">Παρακαλώ επιλέξτε τουλάχιστον μία περίοδο (Βήμα 3).</p>';
@@ -484,49 +736,27 @@
 
             document.getElementById('pdfHeaderBlock').style.display = 'block';
             document.getElementById('pdfHeaderTitle').innerText = `Κατάσταση Βαθμολογίας Μαθητών - Τάξη ${currentGradeClass || '-'}`;
-            
             let sectionsTxt = (selectedSections.length === sectionsList.length) ? "Όλα τα τμήματα" : selectedSections.join(', ');
             let periodsTxt = terms.map(t => t.label).join(' & ');
             document.getElementById('pdfHeaderDetails').innerHTML = `<strong>Τμήμα(τα):</strong> ${sectionsTxt} | <strong>Περίοδος Εμφάνισης:</strong> ${periodsTxt}`;
 
             let html = '<table id="resultsTable"><thead><tr>';
-            html += '<th>Α/Α</th>';
-            html += '<th>Αρ. Μητρώου</th>';
-            html += '<th class="text-left">Επώνυμο</th>';
-            html += '<th class="text-left">Όνομα</th>';
-            
-            if (terms.length > 1) {
-                html += '<th>Περίοδος</th>';
-            }
-
-            coursesList.forEach(course => {
-                html += `<th>${course}</th>`;
-            });
-
-            if (displayFractionalColumn) {
-                html += '<th>Κλασματικός Μ.Ο.</th>';
-            }
-
+            html += '<th>Α/Α</th><th>Αρ. Μητρώου</th><th class="text-left">Επώνυμο</th><th class="text-left">Όνομα</th>';
+            if (terms.length > 1) html += '<th>Περίοδος</th>';
+            coursesList.forEach(course => { html += `<th>${course}</th>`; });
+            if (displayFractionalColumn) html += '<th>Κλασματικός Μ.Ο.</th>';
             html += '</tr></thead><tbody>';
 
             let aa = 1;
             studentsData.forEach(student => {
-                if (sectionsList.length > 0 && !selectedSections.includes(student.section)) {
-                    return; 
-                }
+                if (sectionsList.length > 0 && !selectedSections.includes(student.section)) return;
 
                 terms.forEach((termObj, index) => {
                     let rowClass = (index === terms.length - 1) ? 'student-divider' : '';
-                    
                     html += `<tr class="${rowClass}">`;
-                    html += `<td>${aa}</td>`;
-                    html += `<td>${student.am}</td>`;
-                    html += `<td class="text-left">${student.surname}</td>`;
-                    html += `<td class="text-left">${student.name}</td>`;
-                    
-                    if (terms.length > 1) {
-                        html += `<td><strong>${termObj.label}</strong></td>`;
-                    }
+                    html += `<td>${aa}</td><td>${student.am}</td>`;
+                    html += `<td class="text-left">${student.surname}</td><td class="text-left">${student.name}</td>`;
+                    if (terms.length > 1) html += `<td><strong>${termObj.label}</strong></td>`;
 
                     coursesList.forEach(course => {
                         let grade = student.grades[course] ? student.grades[course][termObj.key] : '';
@@ -536,51 +766,222 @@
 
                     if (displayFractionalColumn) {
                         let fractionalMOStr = '';
-                        
                         if (termObj.key === 'MO') {
-                            let sum = 0;
-                            let isNumerical = false;
-
-                            coursesList.forEach(course => {
-                                // ΑΛΛΑΓΗ 1: Εξαιρούμε τα "Εικαστικά" και τη "Μουσική" από το άθροισμα (αφήνοντας την "Αισθητική Αγωγή")
-                                if (course !== 'Εικαστικά' && course !== 'Μουσική') {
-                                    let grade = student.grades[course] ? student.grades[course]['MO'] : '';
-                                    if (grade) {
-                                        let num = parseInt(grade.trim(), 10);
-                                        if (!isNaN(num)) {
-                                            sum += num;
-                                            isNumerical = true;
-                                        }
-                                    }
-                                }
-                            });
-
-                            if (isNumerical) {
-                                // ΑΛΛΑΓΗ 2: Ο παρονομαστής αλλάζει από 13 σε 12
-                                let denom = 12;
-                                let quotient = Math.floor(sum / denom);
-                                let remainder = sum % denom;
-                                
-                                if (remainder === 0) {
-                                    fractionalMOStr = `<strong>${quotient}</strong>`;
-                                } else {
-                                    fractionalMOStr = `<strong>${quotient} <span class="fraction"><sup>${remainder}</sup>&frasl;<sub>${denom}</sub></span></strong>`;
-                                }
+                            const { sum, count } = calculateStudentSum(student);
+                            if (count > 0) {
+                                fractionalMOStr = `<strong>${formatFractionalMO(sum, count)}</strong>`;
                             }
                         }
                         html += `<td>${fractionalMOStr}</td>`;
                     }
-                    
                     html += '</tr>';
                 });
                 aa++;
             });
 
             html += '</tbody></table>';
-
             document.getElementById('tableContainer').innerHTML = html;
             document.getElementById('exportBtn').style.display = 'inline-block';
             document.getElementById('printBtn').style.display = 'inline-block';
+        }
+
+        /* ========== ΑΡΙΣΤΟΥΧΟΙ ========== */
+        function showAristouxoi() {
+            if (!isNumericalGrading) return;
+
+            const secBoxes = document.querySelectorAll('.section-checkbox');
+            const selectedSections = [];
+            secBoxes.forEach(box => { if (box.checked) selectedSections.push(box.value); });
+
+            if (selectedSections.length === 0) {
+                alert('⚠️ Παρακαλώ επιλέξτε τουλάχιστον ένα τμήμα.');
+                return;
+            }
+            if (selectedSections.length !== 1) {
+                alert('⚠️ Η λειτουργία "Εμφάνιση Αριστούχων για Σημαία" απαιτεί να είναι επιλεγμένο ΑΚΡΙΒΩΣ ΕΝΑ τμήμα.\n\nΠαρακαλώ αποεπιλέξτε τα υπόλοιπα τμήματα και δοκιμάστε ξανά.');
+                return;
+            }
+
+            const selectedSection = selectedSections[0];
+            const students = studentsData.filter(s => s.section === selectedSection);
+
+            /* Υπολογισμός sum + count για κάθε μαθητή */
+            const studentsWithAvg = students.map(student => {
+                const { sum, count } = calculateStudentSum(student);
+                const avg = count > 0 ? sum / count : -1;
+                return { student, sum, count, avg };
+            }).filter(s => s.count > 0);  /* Εξαίρεση μαθητών χωρίς κανένα βαθμό */
+
+            if (studentsWithAvg.length === 0) {
+                alert('Δεν βρέθηκαν μαθητές με αριθμητική βαθμολογία στο επιλεγμένο τμήμα.');
+                return;
+            }
+
+            /* Ταξινόμηση: φθίνουσα κατά Μ.Ο. (δεκαδικός), ισοβαθμίες αλφαβητικά */
+            studentsWithAvg.sort((a, b) => {
+                if (b.avg !== a.avg) return b.avg - a.avg;
+                const sCmp = a.student.surname.localeCompare(b.student.surname, 'el');
+                if (sCmp !== 0) return sCmp;
+                return a.student.name.localeCompare(b.student.name, 'el');
+            });
+
+            /* Threshold: ο Μ.Ο. του 7ου μαθητή */
+            let threshold;
+            if (studentsWithAvg.length <= 7) {
+                threshold = studentsWithAvg[studentsWithAvg.length - 1].avg;
+            } else {
+                threshold = studentsWithAvg[6].avg;
+            }
+
+            /* Κρατάμε όσους έχουν avg >= threshold (με ισοβαθμίες) */
+            const aristouxoi = studentsWithAvg.filter(s => s.avg >= threshold);
+
+            currentAristouxoi = aristouxoi;
+            currentAristouxoiSection = selectedSection;
+
+            document.getElementById('aristouxoiModalSection').textContent = `🏫 Τμήμα: ${selectedSection}`;
+            document.getElementById('aristouxoiModalCount').textContent = `${aristouxoi.length} μαθητές`;
+
+            let html = '<table id="aristouxoiTable"><thead><tr>';
+            html += '<th>Α/Α</th><th>Αρ. Μητρώου</th><th class="text-left">Επώνυμο</th><th class="text-left">Όνομα</th><th>Κλασματικός Μ.Ο.</th>';
+            html += '</tr></thead><tbody>';
+
+            aristouxoi.forEach((entry, idx) => {
+                const s = entry.student;
+                html += `<tr>`;
+                html += `<td>${idx + 1}</td><td>${s.am}</td>`;
+                html += `<td class="text-left">${s.surname}</td><td class="text-left">${s.name}</td>`;
+                html += `<td><strong>${formatFractionalMO(entry.sum, entry.count)}</strong></td>`;
+                html += `</tr>`;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('aristouxoiModalBody').innerHTML = html;
+            document.getElementById('aristouxoiModal').style.display = 'flex';
+        }
+
+        function closeAristouxoiModal() {
+            document.getElementById('aristouxoiModal').style.display = 'none';
+            const copyBtn = document.getElementById('modalCopyBtn');
+            copyBtn.textContent = '📋 Αντιγραφή σε Clipboard';
+            copyBtn.classList.remove('copy-success');
+        }
+
+        function buildAristouxoiHTML(aristouxoi, sectionName) {
+            const borderStyle = 'border: 1px solid #b45309;';
+            const cellPad = 'padding: 6px 8px;';
+            
+            let html = '<table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse; font-family: \'Segoe UI\', Tahoma, sans-serif; font-size: 11pt; width: 100%;">';
+            
+            html += `<tr><td colspan="5" style="background: #f59e0b; color: #1a1a1a; font-weight: bold; ${cellPad} text-align: center; font-size: 13pt; ${borderStyle}">`;
+            html += `Αριστούχοι για Σημαία — Τμήμα: ${sectionName} — Σύνολο: ${aristouxoi.length} μαθητές`;
+            html += `</td></tr>`;
+            
+            html += '<tr>';
+            const thStyle = `background: #d97706; color: white; font-weight: bold; ${cellPad} ${borderStyle}`;
+            html += `<th style="${thStyle}">Α/Α</th>`;
+            html += `<th style="${thStyle}">Αρ. Μητρώου</th>`;
+            html += `<th style="${thStyle}">Επώνυμο</th>`;
+            html += `<th style="${thStyle}">Όνομα</th>`;
+            html += `<th style="${thStyle}">Κλασματικός Μ.Ο.</th>`;
+            html += '</tr>';
+            
+            aristouxoi.forEach((entry, idx) => {
+                const s = entry.student;
+                const bgColor = idx % 2 === 0 ? '#ffffff' : '#fef3c7';
+                const tdBase = `${cellPad} ${borderStyle} background: ${bgColor};`;
+                html += `<tr>`;
+                html += `<td style="${tdBase} text-align: center;">${idx + 1}</td>`;
+                html += `<td style="${tdBase} text-align: center;">${s.am}</td>`;
+                html += `<td style="${tdBase} text-align: left;">${s.surname}</td>`;
+                html += `<td style="${tdBase} text-align: left;">${s.name}</td>`;
+                html += `<td style="${tdBase} text-align: center; font-weight: bold;">${formatFractionalMOPlain(entry.sum, entry.count)}</td>`;
+                html += `</tr>`;
+            });
+            
+            html += `<tr><td colspan="5" style="background: #fef3c7; font-weight: bold; ${cellPad} ${borderStyle} text-align: right;">`;
+            html += `Σύνολο: ${aristouxoi.length} μαθητές`;
+            html += `</td></tr>`;
+            
+            html += '</table>';
+            return html;
+        }
+
+        function buildAristouxoiPlainText(aristouxoi, sectionName) {
+            let text = '';
+            text += `Αριστούχοι για Σημαία — Τμήμα: ${sectionName} — Σύνολο: ${aristouxoi.length} μαθητές\r\n`;
+            text += '\r\n';
+            text += 'Α/Α\tΑρ. Μητρώου\tΕπώνυμο\tΌνομα\tΚλασματικός Μ.Ο.\r\n';
+            
+            aristouxoi.forEach((entry, idx) => {
+                const s = entry.student;
+                text += `${idx + 1}\t${s.am}\t${s.surname}\t${s.name}\t${formatFractionalMOPlain(entry.sum, entry.count)}\r\n`;
+            });
+            
+            text += '\r\n';
+            text += `Σύνολο: ${aristouxoi.length} μαθητές\r\n`;
+            return text;
+        }
+
+        async function copyAristouxoiToClipboard() {
+            if (currentAristouxoi.length === 0) return;
+
+            const htmlString = buildAristouxoiHTML(currentAristouxoi, currentAristouxoiSection);
+            const plainText  = buildAristouxoiPlainText(currentAristouxoi, currentAristouxoiSection);
+            const copyBtn    = document.getElementById('modalCopyBtn');
+
+            const onSuccess = () => {
+                copyBtn.textContent = '✓ Αντιγράφηκε!';
+                copyBtn.classList.add('copy-success');
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Αντιγραφή σε Clipboard';
+                    copyBtn.classList.remove('copy-success');
+                }, 2000);
+            };
+
+            try {
+                if (navigator.clipboard && window.ClipboardItem) {
+                    const htmlBlob = new Blob([htmlString], { type: 'text/html' });
+                    const plainBlob = new Blob([plainText], { type: 'text/plain' });
+                    const clipboardItem = new ClipboardItem({
+                        'text/html': htmlBlob,
+                        'text/plain': plainBlob
+                    });
+                    await navigator.clipboard.write([clipboardItem]);
+                    onSuccess();
+                    return;
+                }
+            } catch (err) {
+                console.warn('ClipboardItem failed, trying fallback:', err);
+            }
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(plainText);
+                    onSuccess();
+                    return;
+                }
+            } catch (err) {
+                console.warn('writeText failed, trying execCommand:', err);
+            }
+
+            fallbackCopy(plainText, onSuccess);
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                onSuccess();
+            } catch (err) {
+                alert('Αδυναμία αντιγραφής. Παρακαλώ αντιγράψτε χειροκίνητα.');
+            }
+            document.body.removeChild(textarea);
         }
 
         function exportToCSV() {
@@ -592,7 +993,6 @@
 
             for (let i = 0; i < rows.length; i++) {
                 let row = [], cols = rows[i].querySelectorAll("td, th");
-                
                 for (let j = 0; j < cols.length; j++) {
                     let data = cols[j].innerText.replace(/"/g, '""'); 
                     row.push('"' + data + '"');
@@ -602,17 +1002,12 @@
 
             let selectedSections = [];
             const secBoxes = document.querySelectorAll('.section-checkbox');
-            secBoxes.forEach(box => {
-                if (box.checked) selectedSections.push(box.value);
-            });
+            secBoxes.forEach(box => { if (box.checked) selectedSections.push(box.value); });
 
             let sectionSlug = "";
             if (sectionsList.length > 0) {
-                if (selectedSections.length === sectionsList.length) {
-                    sectionSlug = "ΟΛΑ";
-                } else {
-                    sectionSlug = selectedSections.join('_');
-                }
+                if (selectedSections.length === sectionsList.length) sectionSlug = "ΟΛΑ";
+                else sectionSlug = selectedSections.join('_');
             }
 
             let classText = currentGradeClass ? `Τάξη_${currentGradeClass}` : "Μαθητές";
