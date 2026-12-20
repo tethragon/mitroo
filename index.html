@@ -99,9 +99,16 @@
         .drop-zone.has-file .drop-zone-content svg { color: #2e7d32; }
         .drop-title { font-size: 1rem; font-weight: 600; color: #37474f; margin: 6px 0 2px; }
         .drop-subtitle { color: #78909c; margin: 4px 0; font-size: 0.9rem; }
+        .drop-zone-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
         .btn-browse {
             display: inline-block;
-            margin-top: 6px;
             padding: 7px 18px;
             background: #1976d2;
             color: white;
@@ -114,6 +121,64 @@
         .btn-browse:hover { background: #1565c0; }
         .drop-zone.has-file .btn-browse { background: #43a047; }
         .drop-zone.has-file .btn-browse:hover { background: #388e3c; }
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: #ffffff;
+            color: #37474f;
+            border: 1px solid #b0bec5;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            font-family: inherit;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .btn-demo:hover {
+            background: #eef4fa;
+            border-color: #64b5f6;
+            color: #1565c0;
+        }
+        .demo-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 4px solid #d97706;
+            border-radius: 6px;
+            padding: 9px 14px;
+            margin-bottom: 14px;
+            color: #78350f;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .demo-banner-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-demo-clear {
+            padding: 5px 12px;
+            background: #ffffff;
+            color: #92400e;
+            border: 1px solid #d97706;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .btn-demo-clear:hover {
+            background: #fef3c7;
+            color: #78350f;
+        }
 
         .myschool-hint {
             font-size: 12px;
@@ -703,6 +768,7 @@
             border-top: 1px solid #e5e7eb;
             display: flex;
             justify-content: flex-end;
+            flex-wrap: wrap;
             gap: 8px;
         }
         .modal-footer button { margin: 0; font-size: 13px; padding: 8px 16px; }
@@ -710,7 +776,12 @@
         #modalCloseBtn:hover { background-color: #5a6268; }
         #modalCopyBtn { background-color: #0d9488; }
         #modalCopyBtn:hover { background-color: #0f766e; }
+        #modalPrintBtn { background-color: #dc3545; }
+        #modalPrintBtn:hover { background-color: #c82333; }
         .copy-success { background-color: #16a34a !important; }
+        .aristouxoi-print-header { display: none; }
+        .aristouxoi-print-header h2 { margin: 0; font-size: 18px; color: #212529; }
+        .aristouxoi-print-header p { margin: 5px 0 0 0; font-size: 13px; color: #495057; }
 
         /* ========== INFO MODAL ========== */
         .info-modal-box {
@@ -802,7 +873,7 @@
 
         @media print {
             body { background-color: white; margin: 0; padding: 0; font-size: 11px; }
-            .controls, h1, .page-header, .modal-overlay { display: none !important; }
+            .controls, h1, .page-header, .modal-overlay, .demo-banner { display: none !important; }
             .dynamic-pdf-header {
                 display: block !important;
                 background-color: #f0f0f0 !important;
@@ -883,6 +954,69 @@
             body:not(.print-mode-bw) .pill-fraction {
                 background: #fff176 !important;
             }
+            /* Αποκλειστική εκτύπωση / αποθήκευση PDF από το modal Αριστούχων */
+            body.printing-aristouxoi .dynamic-pdf-header,
+            body.printing-aristouxoi #tableContainer {
+                display: none !important;
+            }
+            body.printing-aristouxoi #aristouxoiModal {
+                display: block !important;
+                position: static !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            body.printing-aristouxoi #aristouxoiModal .modal-box {
+                max-width: 100% !important;
+                width: 100% !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            body.printing-aristouxoi #aristouxoiModal .modal-header,
+            body.printing-aristouxoi #aristouxoiModal .modal-footer {
+                display: none !important;
+            }
+            body.printing-aristouxoi .aristouxoi-print-header {
+                display: block !important;
+                background-color: #f0f0f0 !important;
+                border-left: 5px solid #d97706 !important;
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                border-radius: 4px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-aristouxoi.print-mode-bw .aristouxoi-print-header {
+                border-left-color: #111111 !important;
+            }
+            body.printing-aristouxoi #aristouxoiModal .modal-body {
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            body.printing-aristouxoi #aristouxoiTable th {
+                background-color: #d97706 !important;
+                color: #ffffff !important;
+                font-size: 12px !important;
+                padding: 8px 6px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-aristouxoi.print-mode-bw #aristouxoiTable th {
+                background-color: #222222 !important;
+            }
+            body.printing-aristouxoi #aristouxoiTable td {
+                font-size: 12px !important;
+                padding: 7px 6px !important;
+            }
+            body.printing-aristouxoi #aristouxoiTable tbody tr:nth-child(even) {
+                background-color: #fef3c7 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-aristouxoi.print-mode-bw #aristouxoiTable tbody tr:nth-child(even) {
+                background-color: #f2f2f2 !important;
+            }
         }
 
         @page {
@@ -916,7 +1050,10 @@
                 </svg>
                 <p class="drop-title" id="dropTitle">Σύρε εδώ το αρχείο CSV</p>
                 <p class="drop-subtitle">ή</p>
-                <label for="csvFileInput" class="btn-browse" id="btnBrowse">Επίλεξε αρχείο</label>
+                <div class="drop-zone-actions">
+                    <label for="csvFileInput" class="btn-browse" id="btnBrowse">Επίλεξε αρχείο</label>
+                    <button type="button" id="demoBtn" class="btn-demo" title="Φόρτωση εικονικών δεδομένων ΣΤ' Τάξης για δοκιμή όλων των λειτουργιών">Δοκιμή με Δείγμα ΣΤ' Τάξης</button>
+                </div>
             </div>
         </div>
         <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
@@ -989,6 +1126,13 @@
         </button>
     </div>
 
+    <div id="demoBanner" class="demo-banner" role="status" aria-live="polite">
+        <div class="demo-banner-text">
+            <span><strong>Λειτουργία Επίδειξης (Demo):</strong> Προβάλλονται εικονικά δεδομένα ΣΤ' Τάξης (χωρίς πραγματικούς μαθητές). Μπορείτε να ανεβάσετε δικό σας CSV οποιαδήποτε στιγμή.</span>
+        </div>
+        <button type="button" id="clearDemoBtn" class="btn-demo-clear">Κλείσιμο Δείγματος</button>
+    </div>
+
     <div class="dynamic-pdf-header" id="pdfHeaderBlock">
         <h2 id="pdfHeaderTitle">Κατάσταση Βαθμολογίας Μαθητών</h2>
         <p id="pdfHeaderDetails"></p>
@@ -1013,12 +1157,17 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div class="aristouxoi-print-header" id="aristouxoiPrintHeader">
+                    <h2 id="aristouxoiPrintTitle">Αριστούχοι για Σημαία</h2>
+                    <p id="aristouxoiPrintDetails"></p>
+                </div>
                 <div id="aristouxoiModalBody"></div>
                 <p class="modal-info">Εμφανίζονται οι μαθητές με τις υψηλότερες βαθμολογίες (τουλάχιστον 7). Σε περίπτωση ισοβαθμίας περιλαμβάνονται όλοι οι ισοβαθμούντες. Ο Κλασματικός Μ.Ο. υπολογίζεται μόνο από τα μαθήματα στα οποία ο μαθητής έχει βαθμό.</p>
             </div>
             <div class="modal-footer">
-                <button id="modalCopyBtn">📋 Αντιγραφή σε Clipboard</button>
-                <button id="modalCloseBtn">Κλείσιμο</button>
+                <button type="button" id="modalPrintBtn">🖨️ Εκτύπωση / PDF</button>
+                <button type="button" id="modalCopyBtn">📋 Αντιγραφή σε Clipboard</button>
+                <button type="button" id="modalCloseBtn">Κλείσιμο</button>
             </div>
         </div>
     </div>
@@ -1087,7 +1236,7 @@
          * ============================================================================ */
         const APP_INFO = {
             title: 'Επεξεργασία Ελέγχων Προόδου (MySchool → Μητρώο)',
-            version: '2.2.1',
+            version: '2.2.3',
             releaseDate: 'Δεκέμβριος 2026',
             programArchitect: 'George Petrakis',
             author: '', // Προαιρετικό: π.χ. 'Β΄ Αρσάκειο Δημοτικό Σχολείο Ψυχικού'
@@ -1103,6 +1252,7 @@
         let currentSchoolYear = "";
         let isNumericalGrading = false;
         let lastLoadedFile = null;
+        let isDemoMode = false;
 
         let currentAristouxoi = [];
         let currentAristouxoiSection = "";
@@ -1406,6 +1556,8 @@
                 resetDropZoneUI();
                 return;
             }
+            isDemoMode = false;
+            updateDemoBannerUI();
             lastLoadedFile = file;
             setDropZoneFileUI(file.name);
 
@@ -1463,13 +1615,53 @@
 
         updateTermSelectionVisuals();
 
+        function triggerPrintSafe(onBeforePrint, onCleanup) {
+            let printStarted = false;
+            const handleBeforePrint = () => { printStarted = true; };
+            const handleAfterPrint = () => {
+                window.removeEventListener('beforeprint', handleBeforePrint);
+                window.removeEventListener('afterprint', handleAfterPrint);
+                if (onCleanup) onCleanup();
+            };
+            window.addEventListener('beforeprint', handleBeforePrint);
+            window.addEventListener('afterprint', handleAfterPrint);
+            if (onBeforePrint) onBeforePrint();
+            window.print();
+
+            setTimeout(() => {
+                if (!printStarted) {
+                    window.removeEventListener('beforeprint', handleBeforePrint);
+                    window.removeEventListener('afterprint', handleAfterPrint);
+                    if (onCleanup) onCleanup();
+                    if (window.self !== window.top) {
+                        showNoticeModal(
+                            'Εκτύπωση / Αποθήκευση σε PDF',
+                            'Ο browser μπλοκάρει το παράθυρο εκτύπωσης μέσα από πλαίσιο προεπισκόπησης (iframe).\n\nΑνοίξτε την εφαρμογή σε νέο tab του browser (ή τοπικά το αρχείο index.html) για κανονική εκτύπωση και αποθήκευση σε PDF.',
+                            'warning'
+                        );
+                    }
+                }
+            }, 350);
+        }
+
         document.getElementById('exportBtn').addEventListener('click', exportToCSV);
-        document.getElementById('printBtn').addEventListener('click', () => { window.print(); });
-        document.getElementById('resetBtn').addEventListener('click', () => { location.reload(); });
+        document.getElementById('printBtn').addEventListener('click', () => { triggerPrintSafe(); });
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            try {
+                const url = new URL(window.location.href);
+                if (url.searchParams.has('demo')) {
+                    url.searchParams.delete('demo');
+                    window.location.replace(url.toString());
+                    return;
+                }
+            } catch (err) {}
+            location.reload();
+        });
 
         document.getElementById('aristouxoiBtn').addEventListener('click', showAristouxoi);
         document.getElementById('modalCloseBtn').addEventListener('click', closeAristouxoiModal);
         document.getElementById('modalCopyBtn').addEventListener('click', copyAristouxoiToClipboard);
+        document.getElementById('modalPrintBtn').addEventListener('click', printAristouxoi);
         document.getElementById('aristouxoiModal').addEventListener('click', function(e) {
             if (e.target === this) closeAristouxoiModal();
         });
@@ -1760,7 +1952,8 @@
             }
 
             document.getElementById('pdfHeaderBlock').style.display = 'block';
-            document.getElementById('pdfHeaderTitle').innerText = `Κατάσταση Βαθμολογίας Μαθητών - Τάξη ${currentGradeClass || '-'}`;
+            const demoSuffix = isDemoMode ? ' (Δείγμα / Demo)' : '';
+            document.getElementById('pdfHeaderTitle').innerText = `Κατάσταση Βαθμολογίας Μαθητών - Τάξη ${currentGradeClass || '-'}${demoSuffix}`;
             let schoolYearPart = currentSchoolYear ? `<strong>Σχολικό Έτος:</strong> ${currentSchoolYear} | ` : '';
             let sectionsTxt = (selectedSections.length === sectionsList.length) ? "Όλα τα τμήματα" : selectedSections.join(', ');
             let periodsTxt = terms.map(t => t.label).join(' & ');
@@ -1892,7 +2085,22 @@
             document.getElementById('aristouxoiModal').style.display = 'flex';
         }
 
+        function printAristouxoi() {
+            if (currentAristouxoi.length === 0) return;
+            const demoSuffix = isDemoMode ? ' (Δείγμα / Demo)' : '';
+            document.getElementById('aristouxoiPrintTitle').textContent = `Αριστούχοι για Σημαία — Τμήμα ${currentAristouxoiSection}${demoSuffix}`;
+            const schoolYearPart = currentSchoolYear ? `<strong>Σχολικό Έτος:</strong> ${currentSchoolYear} | ` : '';
+            const classPart = currentGradeClass ? `<strong>Τάξη:</strong> ${currentGradeClass} | ` : '';
+            document.getElementById('aristouxoiPrintDetails').innerHTML = `${schoolYearPart}${classPart}<strong>Τμήμα:</strong> ${currentAristouxoiSection} | <strong>Σύνολο:</strong> ${currentAristouxoi.length} μαθητές`;
+
+            triggerPrintSafe(
+                () => { document.body.classList.add('printing-aristouxoi'); },
+                () => { document.body.classList.remove('printing-aristouxoi'); }
+            );
+        }
+
         function closeAristouxoiModal() {
+            document.body.classList.remove('printing-aristouxoi');
             document.getElementById('aristouxoiModal').style.display = 'none';
             const copyBtn = document.getElementById('modalCopyBtn');
             copyBtn.textContent = '📋 Αντιγραφή σε Clipboard';
@@ -2043,7 +2251,8 @@
             }
 
             let classText = currentGradeClass ? `Τάξη_${currentGradeClass}` : "Μαθητές";
-            let finalFilename = `βαθμολογία_${classText}_${sectionSlug}.csv`;
+            let demoTag = isDemoMode ? "_DEMO" : "";
+            let finalFilename = `βαθμολογία_${classText}_${sectionSlug}${demoTag}.csv`;
 
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement("a");
@@ -2055,6 +2264,129 @@
             link.click();
             document.body.removeChild(link);
         }
+
+        /* ========== ΛΕΙΤΟΥΡΓΙΑ ΕΠΙΔΕΙΞΗΣ (DEMO ΔΕΔΟΜΕΝΑ ΣΤ' ΤΑΞΗΣ) ========== */
+        function updateDemoBannerUI() {
+            const banner = document.getElementById('demoBanner');
+            if (banner) banner.style.display = isDemoMode ? 'flex' : 'none';
+        }
+
+        function buildDemoCSVText() {
+            const coreCourses = [
+                'Γλώσσα', 'Μαθηματικά', 'Ιστορία', 'Γεωγραφία', 'Φυσικά',
+                'Θρησκευτικά', 'Κοινωνική και Πολιτική Αγωγή', 'Φυσική Αγωγή',
+                'Τεχνολογίες της Πληροφορίας και Επικοινωνιών', 'Αγγλικά'
+            ];
+            /* Εικονικοί μαθητές ΣΤ1 (με ισοβαθμία 4 μαθητών στο 9 11/12 για Σημαιοφόρους)
+               και ΣΤ2 (πλήρες φάσμα βαθμών 10..5 + υποτμήμα ΣΤ2-ΤΠΕ-ΔΕΙΓΜΑ για ενοποίηση). */
+            const demoStudents = [
+                { am: '2001', surname: 'ΑΛΕΞΙΟΥ',       name: 'Ελένη',        sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2002', surname: 'ΑΝΤΩΝΙΟΥ',      name: 'Γεώργιος',     sec: 'ΣΤ1',             lang: 'Γερμανικά', g: [10, 9,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2003', surname: 'ΒΑΣΙΛΕΙΟΥ',     name: 'Μαρία',        sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2004', surname: 'ΓΕΩΡΓΙΟΥ',      name: 'Νικόλαος',     sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [10,10, 9,10,10,10,10,10,10,10,10,10] },
+                { am: '2005', surname: 'ΔΗΜΗΤΡΙΟΥ',     name: 'Σοφία',        sec: 'ΣΤ1',             lang: 'Γερμανικά', g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2006', surname: 'ΙΩΑΝΝΟΥ',       name: 'Κωνσταντίνος', sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [ 9, 9, 9,10, 9,10,10,10,10, 9,10,10] },
+                { am: '2007', surname: 'ΚΩΝΣΤΑΝΤΙΝΟΥ',  name: 'Άννα',         sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2008', surname: 'ΝΙΚΟΛΑΟΥ',      name: 'Δημήτριος',    sec: 'ΣΤ1',             lang: 'Γερμανικά', g: [10,10,10,10, 9,10,10,10,10,10,10,10] },
+                { am: '2009', surname: 'ΟΙΚΟΝΟΜΟΥ',     name: 'Αικατερίνη',   sec: 'ΣΤ1',             lang: 'Γαλλικά',   g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2010', surname: 'ΠΑΠΑΔΟΠΟΥΛΟΥ',  name: 'Ιωάννα',       sec: 'ΣΤ1',             lang: 'Γερμανικά', g: [10,10,10, 9,10,10,10,10,10,10,10,10] },
+                { am: '2011', surname: 'ΑΝΑΓΝΩΣΤΟΥ',    name: 'Αθανάσιος',    sec: 'ΣΤ2',             lang: 'Γαλλικά',   g: [10,10,10,10,10,10,10,10,10,10,10,10] },
+                { am: '2012', surname: 'ΕΥΑΓΓΕΛΟΥ',     name: 'Χριστίνα',     sec: 'ΣΤ2',             lang: 'Γερμανικά', g: [ 9, 9,10, 9, 9,10,10,10,10, 9, 9,10] },
+                { am: '2013', surname: 'ΘΕΟΔΩΡΟΥ',      name: 'Αλέξανδρος',   sec: 'ΣΤ2-ΤΠΕ-ΔΕΙΓΜΑ',  lang: 'Γαλλικά',   g: [ 8, 8, 9, 8, 8, 9, 9,10, 9, 8, 8, 9] },
+                { am: '2014', surname: 'ΛΑΜΠΡΟΥ',       name: 'Ευαγγελία',    sec: 'ΣΤ2',             lang: 'Γερμανικά', g: [ 8, 7, 8, 7, 7, 9, 8,10, 9, 8, 7, 9] },
+                { am: '2015', surname: 'ΜΑΡΚΟΥ',        name: 'Παναγιώτης',   sec: 'ΣΤ2',             lang: 'Γαλλικά',   g: [ 7, 6, 7, 6, 6, 8, 7, 9, 8, 7, 6, 8] },
+                { am: '2016', surname: 'ΠΕΤΡΟΥ',        name: 'Σπυρίδων',     sec: 'ΣΤ2',             lang: 'Γερμανικά', g: [ 6, 5, 6, 6, 5, 7, 6, 9, 7, 6, 5, 8] }
+            ];
+
+            const makeRow = (course, mo, idx) => {
+                const a = (mo < 10 && idx % 3 === 0) ? Math.max(5, mo - 1) : mo;
+                return `${course};${a};;${mo};;${mo};;${mo}`;
+            };
+
+            const lines = ['Σχολικό έτος;2025-2026'];
+            demoStudents.forEach(s => {
+                lines.push(`Αρ. μητρώου;${s.am}`);
+                lines.push(`Επώνυμο μαθητή;${s.surname}`);
+                lines.push(`Όνομα μαθητή;${s.name}`);
+                lines.push('Τάξη Εγγραφής;ΣΤ');
+                lines.push(`Τμήμα;${s.sec}`);
+                lines.push('Μάθημα;Α;Απ;Β;Απ;Γ;Απ;Μ.Ο.');
+                coreCourses.forEach((c, idx) => lines.push(makeRow(c, s.g[idx], idx)));
+                lines.push(makeRow(s.lang, s.g[10], 10));
+                lines.push(makeRow('Εικαστικά', s.g[11], 11));
+                lines.push(makeRow('Μουσική', s.g[11], 12));
+                lines.push(makeRow('- Αισθητική Αγωγή', s.g[11], 13));
+                lines.push('Σύνολο Απουσιών;0');
+            });
+            return lines.join('\r\n');
+        }
+
+        function loadDemoData() {
+            isDemoMode = true;
+            lastLoadedFile = null;
+            fileInput.value = '';
+            setDropZoneFileUI("Δείγμα ΣΤ' Τάξης (Demo)");
+            updateDemoBannerUI();
+
+            parseCSVText(buildDemoCSVText());
+            autoSelectAvailableTerms();
+            renderSectionFilters();
+            renderTable();
+            updateAristouxoiBtnState();
+        }
+
+        function clearDemoData() {
+            isDemoMode = false;
+            lastLoadedFile = null;
+            fileInput.value = '';
+            studentsData = [];
+            coursesList = [];
+            sectionsList = [];
+            currentGradeClass = '';
+            currentSchoolYear = '';
+            isNumericalGrading = false;
+            hasLoadedCSV = false;
+            userHasConfirmedTerms = false;
+            availableTermsMap = { A: false, B: false, C: false, MO: false };
+
+            resetDropZoneUI();
+            updateDemoBannerUI();
+            updateTermSelectionVisuals();
+
+            document.getElementById('tableContainer').innerHTML = '';
+            document.getElementById('pdfHeaderBlock').style.display = 'none';
+            document.getElementById('sectionFiltersContainer').innerHTML = '';
+            document.getElementById('sectionFiltersContainer').style.display = 'none';
+            document.getElementById('fractionalMoContainer').style.display = 'none';
+            document.getElementById('exportBtn').style.display = 'none';
+            document.getElementById('printBtn').style.display = 'none';
+            document.getElementById('printModeWrapper').style.display = 'none';
+            updateAristouxoiBtnState();
+
+            try {
+                const url = new URL(window.location.href);
+                if (url.searchParams.has('demo')) {
+                    url.searchParams.delete('demo');
+                    window.history.replaceState({}, '', url.toString());
+                }
+            } catch (err) {}
+        }
+
+        document.getElementById('demoBtn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            loadDemoData();
+        });
+        document.getElementById('clearDemoBtn').addEventListener('click', clearDemoData);
+
+        (function initFromURLParams() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('demo') === '1') {
+                    loadDemoData();
+                }
+            } catch (err) {}
+        })();
+        /* ===================================================================== */
     </script>
 </body>
 </html>
