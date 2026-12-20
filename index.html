@@ -117,6 +117,7 @@
 
         .myschool-hint {
             font-size: 12px;
+            line-height: 1.5;
             color: #555;
             background-color: #fff3cd;
             border-left: 4px solid #ffc107;
@@ -125,6 +126,10 @@
             margin-bottom: 15px;
             border-radius: 0 4px 4px 0;
             font-style: italic;
+        }
+        .myschool-hint-note {
+            margin-top: 3px;
+            color: #664d03;
         }
         .checkbox-group {
             margin: 15px 0;
@@ -917,7 +922,8 @@
         <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
         
         <div class="myschool-hint">
-            <strong>ℹ️ Οδηγία MySchool:</strong> Το αρχείο δημιουργείται από: ΑΝΑΦΟΡΕΣ &rarr; Αναφορές Μαθητών &rarr; Βαθμοί &rarr; Έλεγχος Προόδου &rarr; Επιλογή Τάξης &rarr; Προσθήκη Μ.Ο. στα πρόσθετα κριτήρια &rarr; Προεπισκόπηση &rarr; Save as CSV.
+            <div><strong>ℹ️ MySchool:</strong> ΑΝΑΦΟΡΕΣ &rarr; Αναφορές Μαθητών &rarr; Βαθμοί &rarr; Έλεγχος Προόδου &rarr; Τάξη &rarr; Προεπισκόπηση &rarr; Save as CSV</div>
+            <div class="myschool-hint-note"><strong>Μόνο για Γ' Τρίμηνο:</strong> πριν την <em>Προεπισκόπηση</em>, ενεργοποιήστε <strong>«Προσθήκη Μ.Ο.»</strong> στα πρόσθετα κριτήρια.</div>
         </div>
 
         <label for="encodingSelect">2. Κωδικοποίηση (Encoding):</label>
