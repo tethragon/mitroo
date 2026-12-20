@@ -205,9 +205,53 @@
         }
         .checkbox-group label { margin-right: 15px; font-weight: normal; }
         .sub-options {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #ccc;
+            margin-top: 10px;
+            padding: 8px 11px;
+            border-top: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+            transition: background-color 0.22s ease, opacity 0.22s ease, border-color 0.22s ease;
+        }
+        .sub-options input[type="checkbox"] {
+            margin: 0;
+            cursor: pointer;
+            accent-color: #1976d2;
+        }
+        .sub-options label {
+            margin-right: 0 !important;
+            cursor: pointer;
+            font-size: 13px;
+            color: #1e293b;
+            user-select: none;
+        }
+        .sub-options.is-disabled {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            opacity: 0.78;
+            cursor: not-allowed;
+        }
+        .sub-options.is-disabled input[type="checkbox"],
+        .sub-options.is-disabled label {
+            cursor: not-allowed;
+            color: #64748b;
+        }
+        .sub-options-hint {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .sub-options.is-disabled .sub-options-hint {
+            display: inline-flex;
         }
 
         /* ========== TERM SELECTOR VISUAL GUIDANCE & BREATHING EFFECT ========== */
@@ -236,6 +280,7 @@
             gap: 8px;
         }
         .term-chip {
+            position: relative;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -257,7 +302,7 @@
             color: #263238;
             user-select: none;
         }
-        .term-chip:hover {
+        .term-chip:not(.is-disabled):hover {
             border-color: #90caf9;
             background: #f8fbff;
         }
@@ -282,19 +327,74 @@
             background: #2e7d32;
             box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.18);
         }
-        .term-chip.no-data {
-            opacity: 0.56;
+        .term-unavailable-tag {
+            display: none;
+            font-size: 10.5px;
+            font-weight: 500;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 1px 6px;
+            border-radius: 999px;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+        .term-chip.no-data,
+        .term-chip.is-disabled {
+            opacity: 0.72;
             border-style: dashed;
-            background: #f8fafc;
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            cursor: not-allowed;
         }
-        .term-chip.no-data.is-checked {
-            opacity: 1;
-            background: #fff8e1;
-            border-style: solid;
-            border-color: #f59e0b;
+        .term-chip.is-disabled input[type="checkbox"],
+        .term-chip.is-disabled label {
+            cursor: not-allowed;
+            color: #64748b;
         }
-        .term-chip.no-data.is-checked label {
-            color: #92400e;
+        .term-chip.is-disabled .term-unavailable-tag {
+            display: inline-block;
+        }
+        /* Άμεσο διακριτικό tooltip για μη διαθέσιμες επιλογές */
+        .term-chip.is-disabled[data-tooltip]:hover::after,
+        .term-chip.is-disabled.chip-nudge[data-tooltip]::after,
+        .sub-options.is-disabled[data-tooltip]:hover::after,
+        .sub-options.is-disabled.chip-nudge[data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 7px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: min(340px, 85vw);
+            white-space: normal;
+            text-align: center;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 11.5px;
+            font-weight: 500;
+            line-height: 1.35;
+            padding: 6px 10px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+            pointer-events: none;
+            z-index: 30;
+        }
+        .sub-options.is-disabled[data-tooltip]:hover::after,
+        .sub-options.is-disabled.chip-nudge[data-tooltip]::after {
+            left: 12px;
+            transform: none;
+            text-align: left;
+        }
+        .sub-options {
+            position: relative;
+        }
+        @keyframes disabledNudge {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+        .chip-nudge {
+            animation: disabledNudge 0.24s ease;
         }
 
         .term-guide-badge {
@@ -1082,27 +1182,32 @@
                     <input type="checkbox" id="termA" value="A" autocomplete="off">
                     <label for="termA">Α' Τρίμηνο</label>
                     <span class="term-data-dot" aria-hidden="true"></span>
+                    <span class="term-unavailable-tag" aria-hidden="true">Χωρίς δεδομένα</span>
                 </span>
                 <span class="term-chip" data-term="B">
                     <input type="checkbox" id="termB" value="B" autocomplete="off">
                     <label for="termB">Β' Τρίμηνο</label>
                     <span class="term-data-dot" aria-hidden="true"></span>
+                    <span class="term-unavailable-tag" aria-hidden="true">Χωρίς δεδομένα</span>
                 </span>
                 <span class="term-chip" data-term="C">
                     <input type="checkbox" id="termC" value="C" checked autocomplete="off">
                     <label for="termC">Γ' Τρίμηνο</label>
                     <span class="term-data-dot" aria-hidden="true"></span>
+                    <span class="term-unavailable-tag" aria-hidden="true">Χωρίς δεδομένα</span>
                 </span>
                 <span class="term-chip" data-term="MO">
                     <input type="checkbox" id="termMO" value="MO" checked autocomplete="off">
                     <label for="termMO">Μέσος Όρος (Γ.Μ.Ο.)</label>
                     <span class="term-data-dot" aria-hidden="true"></span>
+                    <span class="term-unavailable-tag" aria-hidden="true">Χωρίς δεδομένα</span>
                 </span>
             </div>
             
             <div class="sub-options" id="fractionalMoContainer" style="display: none;">
-                <input type="checkbox" id="calcFractionalMO" checked> 
+                <input type="checkbox" id="calcFractionalMO" checked autocomplete="off"> 
                 <label for="calcFractionalMO"><strong>Επιπλέον:</strong> Υπολογισμός Κλασματικού Μ.Ο. (για αριθμητική βαθμολογία Ε'-ΣΤ')</label>
+                <span class="sub-options-hint" id="fractionalMoHint" aria-hidden="true">Χωρίς Μ.Ο. στο αρχείο</span>
             </div>
         </div>
 
@@ -1236,7 +1341,7 @@
          * ============================================================================ */
         const APP_INFO = {
             title: 'Επεξεργασία Ελέγχων Προόδου (MySchool → Μητρώο)',
-            version: '2.2.3',
+            version: '2.2.4',
             releaseDate: 'Δεκέμβριος 2026',
             programArchitect: 'George Petrakis',
             author: '', // Προαιρετικό: π.χ. 'Β΄ Αρσάκειο Δημοτικό Σχολείο Ψυχικού'
@@ -1384,8 +1489,15 @@
             const termBEl  = document.getElementById('termB');
             const termCEl  = document.getElementById('termC');
             const termMOEl = document.getElementById('termMO');
+            const calcFracEl = document.getElementById('calcFractionalMO');
 
             const { A, B, C, MO } = availableTermsMap;
+
+            /* Κλείδωμα περιόδων χωρίς δεδομένα στο CSV */
+            termAEl.disabled  = hasLoadedCSV && !A;
+            termBEl.disabled  = hasLoadedCSV && !B;
+            termCEl.disabled  = hasLoadedCSV && !C;
+            termMOEl.disabled = hasLoadedCSV && !MO;
 
             if (A && !B && !C && !MO) {
                 /* Μόνο Α' Τρίμηνο στο αρχείο -> επιλογή μόνο Α' Τριμήνου */
@@ -1416,6 +1528,20 @@
                 termBEl.checked  = false;
                 termCEl.checked  = false;
                 termMOEl.checked = true;
+            } else if (!A && !B && !C && !MO) {
+                termAEl.checked  = false;
+                termBEl.checked  = false;
+                termCEl.checked  = false;
+                termMOEl.checked = false;
+            }
+
+            /* Αυτόματος συγχρονισμός Κλασματικού Μ.Ο.: ενεργός by default όταν υπάρχει & επιλέγεται Μ.Ο. σε Ε'-ΣΤ' */
+            if (isNumericalGrading && MO) {
+                calcFracEl.disabled = false;
+                calcFracEl.checked  = termMOEl.checked;
+            } else {
+                calcFracEl.checked  = false;
+                calcFracEl.disabled = hasLoadedCSV && isNumericalGrading && !MO;
             }
 
             updateTermSelectionVisuals();
@@ -1426,28 +1552,65 @@
             const badgeEl   = document.getElementById('termGuideBadge');
             const badgeText = document.getElementById('termGuideText');
             const chips     = document.querySelectorAll('#termSelectorGroup .term-chip');
+            const fracBox   = document.getElementById('fractionalMoContainer');
+            const calcFracEl = document.getElementById('calcFractionalMO');
 
             const checkedKeys = [];
             chips.forEach(chip => {
                 const key = chip.getAttribute('data-term');
                 const cb  = chip.querySelector('input[type="checkbox"]');
-                const isChecked = cb && cb.checked;
+                const hasData = !!availableTermsMap[key];
+                const isUnavailable = hasLoadedCSV && !hasData;
+
+                if (cb) {
+                    cb.disabled = isUnavailable;
+                    if (isUnavailable) cb.checked = false;
+                }
+
+                const isChecked = cb && cb.checked && !cb.disabled;
                 if (isChecked) checkedKeys.push(key);
 
                 chip.classList.toggle('is-checked', isChecked);
+                chip.classList.toggle('is-disabled', isUnavailable);
 
                 if (hasLoadedCSV) {
-                    const hasData = !!availableTermsMap[key];
                     chip.classList.toggle('has-data', hasData);
                     chip.classList.toggle('no-data', !hasData);
-                    chip.title = hasData
-                        ? `Υπάρχουν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`
-                        : `Δεν βρέθηκαν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`;
+                    if (isUnavailable) {
+                        const msg = `Δεν υπάρχουν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`;
+                        chip.setAttribute('aria-disabled', 'true');
+                        chip.setAttribute('data-tooltip', msg);
+                        chip.title = msg;
+                    } else {
+                        chip.removeAttribute('aria-disabled');
+                        chip.removeAttribute('data-tooltip');
+                        chip.title = `Υπάρχουν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`;
+                    }
                 } else {
-                    chip.classList.remove('has-data', 'no-data');
+                    chip.classList.remove('has-data', 'no-data', 'is-disabled');
+                    chip.removeAttribute('aria-disabled');
+                    chip.removeAttribute('data-tooltip');
                     chip.removeAttribute('title');
                 }
             });
+
+            /* Κατάσταση διαθεσιμότητας για Κλασματικό Μ.Ο. */
+            if (fracBox && calcFracEl) {
+                const isFracUnavailable = hasLoadedCSV && isNumericalGrading && !availableTermsMap.MO;
+                calcFracEl.disabled = isFracUnavailable;
+                if (isFracUnavailable) calcFracEl.checked = false;
+                fracBox.classList.toggle('is-disabled', isFracUnavailable);
+                if (isFracUnavailable) {
+                    const fracMsg = 'Δεν περιλαμβάνονται βαθμοί Μ.Ο. στο CSV (ενεργοποιήστε «Προσθήκη Μ.Ο.» στο MySchool για Γ\' Τρίμηνο)';
+                    fracBox.setAttribute('aria-disabled', 'true');
+                    fracBox.setAttribute('data-tooltip', fracMsg);
+                    fracBox.title = fracMsg;
+                } else {
+                    fracBox.removeAttribute('aria-disabled');
+                    fracBox.removeAttribute('data-tooltip');
+                    fracBox.removeAttribute('title');
+                }
+            }
 
             if (!hasLoadedCSV) {
                 groupEl.classList.remove('term-breathe-guide', 'term-breathe-alert');
@@ -1458,7 +1621,6 @@
             const availableKeys = ['A', 'B', 'C', 'MO'].filter(k => availableTermsMap[k]);
             const availableListText = availableKeys.map(k => TERM_LABELS_SHORT[k]).join(', ');
             const hasEmptySelection = checkedKeys.length === 0;
-            const hasSelectedWithoutData = checkedKeys.some(k => !availableTermsMap[k]);
 
             badgeEl.classList.add('visible');
 
@@ -1467,20 +1629,14 @@
                 groupEl.classList.add('term-breathe-alert');
                 badgeText.textContent = availableKeys.length > 0
                     ? `Επιλέξτε περίοδο • Διαθέσιμα στο αρχείο: ${availableListText}`
-                    : 'Επιλέξτε τουλάχιστον μία περίοδο';
-            } else if (hasSelectedWithoutData) {
-                groupEl.classList.remove('term-breathe-guide');
-                groupEl.classList.add('term-breathe-alert');
-                badgeText.textContent = availableKeys.length > 0
-                    ? `Επιλεγμένη περίοδος χωρίς βαθμούς • Διαθέσιμα: ${availableListText}`
-                    : 'Η επιλεγμένη περίοδος δεν περιέχει βαθμούς στο αρχείο';
+                    : 'Δεν βρέθηκαν βαθμοί σε καμία περίοδο του αρχείου';
             } else {
                 groupEl.classList.remove('term-breathe-alert');
                 if (!userHasConfirmedTerms) {
                     groupEl.classList.add('term-breathe-guide');
                     badgeText.textContent = availableKeys.length > 1
                         ? `Διαθέσιμα: ${availableListText} • Επιλέξτε το τρίμηνο που σας ενδιαφέρει`
-                        : `Αυτόματη επιλογή: ${availableListText} • Επιβεβαιώστε ή αλλάξτε`;
+                        : `Αυτόματη επιλογή: ${availableListText} • Οι υπόλοιπες περίοδοι δεν έχουν δεδομένα`;
                 } else {
                     groupEl.classList.remove('term-breathe-guide');
                     badgeText.textContent = availableKeys.length > 1
@@ -1490,10 +1646,36 @@
             }
         }
 
-        function onUserTermSelectionChange() {
+        function onUserTermSelectionChange(e) {
             userHasConfirmedTerms = true;
+            /* Αν άλλαξε ο Μ.Ο., συγχρονίζουμε by default τον Κλασματικό Μ.Ο. */
+            if (e && e.target && e.target.id === 'termMO' && isNumericalGrading) {
+                const calcFracEl = document.getElementById('calcFractionalMO');
+                if (!calcFracEl.disabled) {
+                    calcFracEl.checked = e.target.checked;
+                }
+            }
             updateTermSelectionVisuals();
             renderTable();
+        }
+
+        function onUserFractionalMOChange() {
+            const calcFracEl = document.getElementById('calcFractionalMO');
+            const termMOEl   = document.getElementById('termMO');
+            /* Αν ο χρήστης τσεκάρει Κλασματικό Μ.Ο. ενώ ο Μ.Ο. είναι κλειστός, ενεργοποιούμε αυτόματα τον Μ.Ο. */
+            if (calcFracEl.checked && !termMOEl.checked && !termMOEl.disabled) {
+                termMOEl.checked = true;
+                userHasConfirmedTerms = true;
+                updateTermSelectionVisuals();
+            }
+            renderTable();
+        }
+
+        function triggerDisabledNudge(el) {
+            el.classList.remove('chip-nudge');
+            void el.offsetWidth;
+            el.classList.add('chip-nudge');
+            setTimeout(() => el.classList.remove('chip-nudge'), 1400);
         }
         /* ========================================================================= */
 
@@ -1611,7 +1793,17 @@
         document.getElementById('termB').addEventListener('change', onUserTermSelectionChange);
         document.getElementById('termC').addEventListener('change', onUserTermSelectionChange);
         document.getElementById('termMO').addEventListener('change', onUserTermSelectionChange);
-        document.getElementById('calcFractionalMO').addEventListener('change', renderTable);
+        document.getElementById('calcFractionalMO').addEventListener('change', onUserFractionalMOChange);
+
+        /* Διακριτική ανάδραση αν ο χρήστης πατήσει πάνω σε μη διαθέσιμη περίοδο ή Κλασματικό Μ.Ο. */
+        document.querySelectorAll('#termSelectorGroup .term-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                if (this.classList.contains('is-disabled')) triggerDisabledNudge(this);
+            });
+        });
+        document.getElementById('fractionalMoContainer').addEventListener('click', function() {
+            if (this.classList.contains('is-disabled')) triggerDisabledNudge(this);
+        });
 
         updateTermSelectionVisuals();
 
@@ -1772,10 +1964,11 @@
 
             const fracContainer = document.getElementById('fractionalMoContainer');
             if (isNumericalGrading) {
-                fracContainer.style.display = 'block';
+                fracContainer.style.display = 'flex';
             } else {
                 fracContainer.style.display = 'none';
-                document.getElementById('calcFractionalMO').checked = false; 
+                document.getElementById('calcFractionalMO').checked = false;
+                document.getElementById('calcFractionalMO').disabled = false;
             }
 
             const langOrder = ["Αγγλικά", "Γαλλικά", "Γερμανικά"];
@@ -2348,6 +2541,13 @@
             hasLoadedCSV = false;
             userHasConfirmedTerms = false;
             availableTermsMap = { A: false, B: false, C: false, MO: false };
+
+            document.getElementById('termA').checked = false;
+            document.getElementById('termB').checked = false;
+            document.getElementById('termC').checked = true;
+            document.getElementById('termMO').checked = true;
+            document.getElementById('calcFractionalMO').checked = true;
+            document.getElementById('calcFractionalMO').disabled = false;
 
             resetDropZoneUI();
             updateDemoBannerUI();
