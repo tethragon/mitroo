@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Επεξεργασία Βαθμολογίας Μαθητών</title>
+    <meta name="description" content="Εφαρμογή μετασχηματισμού αρχείων CSV ελέγχων προόδου από το MySchool σε συγκεντρωτικούς πίνακες για το Μητρώο και υπολογισμό Κλασματικού Μ.Ο. για σημαιοφόρους." />
+    <meta property="og:title" content="Επεξεργασία Βαθμολογίας Μαθητών" />
+    <meta property="og:description" content="Εφαρμογή μετασχηματισμού αρχείων CSV ελέγχων προόδου από το MySchool σε συγκεντρωτικούς πίνακες για το Μητρώο και υπολογισμό Κλασματικού Μ.Ο. για σημαιοφόρους." />
+    <meta property="og:type" content="website" />
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -12,6 +16,47 @@
             color: #333;
         }
         h1 { color: #111; }
+
+        /* ========== PAGE HEADER & DISCREET INFO BUTTON ========== */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .page-header h1 {
+            margin: 0;
+        }
+        .info-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            margin: 0;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #607d8b;
+            border: 1px solid #cfd8dc;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .info-btn:hover {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-color: #90caf9;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(25, 118, 210, 0.14);
+        }
+        .info-btn:focus-visible {
+            outline: 2px solid #1976d2;
+            outline-offset: 2px;
+        }
+
         .controls {
             background: #fff;
             padding: 20px;
@@ -94,6 +139,208 @@
             padding-top: 8px;
             border-top: 1px dashed #ccc;
         }
+
+        /* ========== TERM SELECTOR VISUAL GUIDANCE & BREATHING EFFECT ========== */
+        #termSelectorGroup {
+            position: relative;
+            border: 1px solid rgba(0, 123, 255, 0.14);
+            border-left: 4px solid #007bff;
+            border-radius: 8px;
+            transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .term-selector-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            margin-bottom: 10px;
+        }
+        .term-selector-header > label {
+            margin-right: 0;
+        }
+        .term-options-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .term-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            background: #ffffff;
+            border: 1px solid #d5e0ea;
+            border-radius: 6px;
+            transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+        }
+        .term-chip input[type="checkbox"] {
+            margin: 0;
+            cursor: pointer;
+            accent-color: #1976d2;
+        }
+        .term-chip label {
+            margin-right: 0 !important;
+            cursor: pointer;
+            font-size: 13.5px;
+            color: #263238;
+            user-select: none;
+        }
+        .term-chip:hover {
+            border-color: #90caf9;
+            background: #f8fbff;
+        }
+        .term-chip.is-checked {
+            background: #e8f3ff;
+            border-color: #1976d2;
+            box-shadow: 0 1px 3px rgba(25, 118, 210, 0.12);
+        }
+        .term-chip.is-checked label {
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .term-chip .term-data-dot {
+            display: none;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .term-chip.has-data .term-data-dot {
+            display: inline-block;
+            background: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.18);
+        }
+        .term-chip.no-data {
+            opacity: 0.56;
+            border-style: dashed;
+            background: #f8fafc;
+        }
+        .term-chip.no-data.is-checked {
+            opacity: 1;
+            background: #fff8e1;
+            border-style: solid;
+            border-color: #f59e0b;
+        }
+        .term-chip.no-data.is-checked label {
+            color: #92400e;
+        }
+
+        .term-guide-badge {
+            display: none;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            line-height: 1.3;
+            background: rgba(25, 118, 210, 0.1);
+            color: #0d47a1;
+            border: 1px solid rgba(25, 118, 210, 0.24);
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        .term-guide-badge.visible {
+            display: inline-flex;
+        }
+        .term-guide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #1976d2;
+            flex-shrink: 0;
+        }
+
+        @keyframes termBreatheBlue {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(25, 118, 210, 0.30), 0 2px 10px rgba(25, 118, 210, 0.08);
+                border-color: rgba(25, 118, 210, 0.42);
+                background-color: #eef5fc;
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(25, 118, 210, 0.07), 0 4px 18px rgba(25, 118, 210, 0.18);
+                border-color: rgba(25, 118, 210, 0.78);
+                background-color: #e4f0fb;
+            }
+        }
+        @keyframes termDotPulseBlue {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(25, 118, 210, 0.55);
+            }
+            50% {
+                transform: scale(1.18);
+                box-shadow: 0 0 0 5px rgba(25, 118, 210, 0);
+            }
+        }
+        @keyframes termBreatheAmber {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.36), 0 2px 10px rgba(217, 119, 6, 0.10);
+                border-color: rgba(245, 158, 11, 0.55);
+                background-color: #fffbeb;
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.10), 0 4px 18px rgba(217, 119, 6, 0.22);
+                border-color: rgba(217, 119, 6, 0.88);
+                background-color: #fef3c7;
+            }
+        }
+        @keyframes termDotPulseAmber {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.60);
+            }
+            50% {
+                transform: scale(1.22);
+                box-shadow: 0 0 0 5px rgba(217, 119, 6, 0);
+            }
+        }
+        @keyframes chipInvitePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.10);
+            }
+        }
+
+        #termSelectorGroup.term-breathe-guide {
+            animation: termBreatheBlue 3.2s ease-in-out infinite;
+        }
+        #termSelectorGroup.term-breathe-guide .term-guide-dot {
+            animation: termDotPulseBlue 2.4s ease-in-out infinite;
+        }
+        #termSelectorGroup.term-breathe-alert {
+            border-left-color: #d97706;
+            animation: termBreatheAmber 2.4s ease-in-out infinite;
+        }
+        #termSelectorGroup.term-breathe-alert .term-guide-badge {
+            background: rgba(245, 158, 11, 0.18);
+            color: #92400e;
+            border-color: rgba(217, 119, 6, 0.42);
+        }
+        #termSelectorGroup.term-breathe-alert .term-guide-dot {
+            background: #d97706;
+            animation: termDotPulseAmber 1.9s ease-in-out infinite;
+        }
+        #termSelectorGroup.term-breathe-alert .term-chip.has-data:not(.is-checked) {
+            border-color: #43a047;
+            background: #f1fbf2;
+            animation: chipInvitePulse 2.4s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #termSelectorGroup.term-breathe-guide,
+            #termSelectorGroup.term-breathe-alert,
+            #termSelectorGroup.term-breathe-guide .term-guide-dot,
+            #termSelectorGroup.term-breathe-alert .term-guide-dot,
+            #termSelectorGroup.term-breathe-alert .term-chip.has-data:not(.is-checked) {
+                animation: none;
+            }
+        }
+
         button {
             color: white;
             border: none;
@@ -181,6 +428,201 @@
             white-space: nowrap;
         }
 
+        /* ========== GRADE COLOR + SHAPE SYSTEM (SCREEN & HIGH-CONTRAST PRINT) ========== */
+        .grade-cell {
+            font-weight: normal;
+        }
+        .grade-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            padding: 1px 6px;
+            line-height: 1.25;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* Έγχρωμη Λειτουργία (Οθόνη - ευδιάκριτες χρωματικές οικογένειες + σχήματα) */
+        .grade-9 {
+            background-color: #d6f5df !important;
+            color: #14532d;
+            font-weight: bold;
+        }
+        .grade-9 .grade-badge {
+            border-bottom: 2px solid #16a34a;
+            border-radius: 0;
+        }
+        .grade-8 {
+            background-color: #d6ecff !important;
+            color: #0c4a6e;
+            font-weight: bold;
+        }
+        .grade-8 .grade-badge {
+            border: 1.5px solid #0284c7;
+            border-radius: 999px;
+            background-color: #eff8ff;
+        }
+        .grade-7, .grade-B {
+            background-color: #ffecb3 !important;
+            color: #78350f;
+            font-weight: bold;
+        }
+        .grade-7 .grade-badge {
+            border: 1.5px solid #d97706;
+            border-radius: 3px;
+            background-color: #fff8db;
+        }
+        .grade-B .grade-badge {
+            border: 1.5px solid #d97706;
+            border-radius: 999px;
+            background-color: #fff8db;
+        }
+        .grade-6 {
+            background-color: #ffd4a8 !important;
+            color: #7c2d12;
+            font-weight: bold;
+        }
+        .grade-6 .grade-badge {
+            border: 2px solid #c2410c;
+            border-radius: 4px;
+            background-color: #ffedd5;
+        }
+        .grade-5, .grade-C {
+            background-color: #fecaca !important;
+            color: #7f1d1d;
+            font-weight: bold;
+        }
+        .grade-5 .grade-badge, .grade-C .grade-badge {
+            background-color: #b91c1c;
+            color: #ffffff;
+            border: 1.5px solid #7f1d1d;
+            border-radius: 4px;
+        }
+
+        /* Ασπρόμαυρη Λειτουργία (B&W Laser — ζωντανή προεπισκόπηση & εκτύπωση) */
+        body.print-mode-bw .grade-9 {
+            background-color: #ececec !important;
+            color: #111111 !important;
+        }
+        body.print-mode-bw .grade-9 .grade-badge {
+            border-bottom: 2.5px solid #111111 !important;
+            background-color: transparent !important;
+        }
+        body.print-mode-bw .grade-8 {
+            background-color: #dcdcdc !important;
+            color: #000000 !important;
+        }
+        body.print-mode-bw .grade-8 .grade-badge {
+            border: 1.8px solid #111111 !important;
+            border-radius: 999px !important;
+            background-color: #ffffff !important;
+        }
+        body.print-mode-bw .grade-7 {
+            background-color: #cccccc !important;
+            color: #000000 !important;
+        }
+        body.print-mode-bw .grade-7 .grade-badge {
+            border: 2px solid #000000 !important;
+            border-radius: 2px !important;
+            background-color: #ffffff !important;
+        }
+        body.print-mode-bw .grade-6 {
+            background-color: #b8b8b8 !important;
+            color: #000000 !important;
+        }
+        body.print-mode-bw .grade-6 .grade-badge {
+            border: 3px double #000000 !important;
+            border-radius: 3px !important;
+            background-color: #f5f5f5 !important;
+        }
+        body.print-mode-bw .grade-5, body.print-mode-bw .grade-C {
+            background-color: #d4d4d4 !important;
+            color: #ffffff !important;
+        }
+        body.print-mode-bw .grade-5 .grade-badge, body.print-mode-bw .grade-C .grade-badge {
+            background-color: #111111 !important;
+            color: #ffffff !important;
+            border: 1.8px solid #000000 !important;
+        }
+        body.print-mode-bw .grade-B {
+            background-color: #dcdcdc !important;
+            color: #000000 !important;
+        }
+        body.print-mode-bw .grade-B .grade-badge {
+            border: 1.8px solid #111111 !important;
+            border-radius: 999px !important;
+            background-color: #ffffff !important;
+        }
+        body.print-mode-bw .pill-fraction {
+            background-color: #e5e5e5 !important;
+            border-color: #111111 !important;
+            color: #000000 !important;
+        }
+
+        /* ========== PRINT MODE SELECTOR & COMPACT PDF LEGEND ========== */
+        .print-mode-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            margin: 6px 6px 0 0;
+            background: #f0f4f8;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            vertical-align: middle;
+        }
+        .print-mode-label {
+            margin: 0 !important;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+        }
+        .print-mode-select {
+            margin: 0 !important;
+            padding: 4px 8px !important;
+            font-size: 12.5px;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #1e293b;
+            cursor: pointer;
+        }
+        .pdf-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 11.5px;
+            color: #334155;
+        }
+        .pdf-legend-title {
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+        .legend-item .grade-badge {
+            min-width: 20px;
+            padding: 0 5px;
+            font-size: 11px;
+        }
+        .legend-plain-note {
+            color: #475569;
+            font-size: 11px;
+        }
+
         /* ========== MODAL ========== */
         .modal-overlay {
             display: none;
@@ -265,9 +707,97 @@
         #modalCopyBtn:hover { background-color: #0f766e; }
         .copy-success { background-color: #16a34a !important; }
 
+        /* ========== INFO MODAL ========== */
+        .info-modal-box {
+            max-width: 500px;
+        }
+        .info-modal-header {
+            background: linear-gradient(135deg, #263238, #37474f);
+        }
+        .info-version-badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            white-space: nowrap;
+        }
+        .info-app-title {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #1e293b;
+        }
+        .info-description {
+            margin: 0 0 14px 0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #475569;
+        }
+        .info-meta-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 14px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .info-meta-label {
+            font-weight: 600;
+            color: #475569;
+        }
+        .info-meta-value {
+            color: #1e293b;
+        }
+        .info-privacy-box {
+            font-size: 12px;
+            line-height: 1.45;
+            color: #1b5e20;
+            background: #e8f5e9;
+            border-left: 3px solid #43a047;
+            padding: 8px 11px;
+            border-radius: 0 5px 5px 0;
+            margin: 0;
+        }
+        #infoModalCloseBtn { background-color: #37474f; }
+        #infoModalCloseBtn:hover { background-color: #263238; }
+
+        /* ========== NOTICE / WARNING MODAL ========== */
+        .notice-modal-box {
+            max-width: 460px;
+        }
+        .notice-modal-header {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        .notice-modal-header.is-error {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+        .notice-modal-message {
+            margin: 4px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-line;
+        }
+        #noticeModalCloseBtn {
+            background-color: #d97706;
+        }
+        #noticeModalCloseBtn:hover {
+            background-color: #b45309;
+        }
+        #noticeModalCloseBtn.is-error {
+            background-color: #dc2626;
+        }
+        #noticeModalCloseBtn.is-error:hover {
+            background-color: #b91c1c;
+        }
+
         @media print {
             body { background-color: white; margin: 0; padding: 0; font-size: 11px; }
-            .controls, h1, .modal-overlay { display: none !important; }
+            .controls, h1, .page-header, .modal-overlay { display: none !important; }
             .dynamic-pdf-header {
                 display: block !important;
                 background-color: #f0f0f0 !important;
@@ -287,15 +817,66 @@
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            td {
+            td, .grade-badge, .legend-item {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
+            /* Ενισχυμένη παλέτα υψηλής αντίθεσης αποκλειστικά για έγχρωμη εκτύπωση PDF */
+            body:not(.print-mode-bw) .grade-9 {
+                background-color: #a8e6b9 !important;
+                color: #0f3d21 !important;
+            }
+            body:not(.print-mode-bw) .grade-9 .grade-badge {
+                border-bottom: 2.5px solid #15803d !important;
+            }
+            body:not(.print-mode-bw) .grade-8 {
+                background-color: #a8d8ff !important;
+                color: #082f49 !important;
+            }
+            body:not(.print-mode-bw) .grade-8 .grade-badge {
+                border: 1.8px solid #0369a1 !important;
+                background-color: #e0f2fe !important;
+            }
+            body:not(.print-mode-bw) .grade-7,
+            body:not(.print-mode-bw) .grade-B {
+                background-color: #ffd966 !important;
+                color: #5c2800 !important;
+            }
+            body:not(.print-mode-bw) .grade-7 .grade-badge,
+            body:not(.print-mode-bw) .grade-B .grade-badge {
+                border: 1.8px solid #b45309 !important;
+                background-color: #fff3c4 !important;
+            }
+            body:not(.print-mode-bw) .grade-6 {
+                background-color: #f6b26b !important;
+                color: #4a1804 !important;
+            }
+            body:not(.print-mode-bw) .grade-6 .grade-badge {
+                border: 2.2px solid #9a3412 !important;
+                background-color: #fed7aa !important;
+            }
+            body:not(.print-mode-bw) .grade-5,
+            body:not(.print-mode-bw) .grade-C {
+                background-color: #f4a3a3 !important;
+            }
+            body:not(.print-mode-bw) .grade-5 .grade-badge,
+            body:not(.print-mode-bw) .grade-C .grade-badge {
+                background-color: #991b1b !important;
+                color: #ffffff !important;
+                border: 1.8px solid #450a0a !important;
+            }
+            .pdf-legend {
+                font-size: 10px !important;
+                margin-top: 5px !important;
+                padding-top: 4px !important;
+            }
             .pill-fraction {
-                background: #fff176 !important;
                 border-width: 2px;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
+            }
+            body:not(.print-mode-bw) .pill-fraction {
+                background: #fff176 !important;
             }
         }
 
@@ -307,7 +888,16 @@
 </head>
 <body>
 
-    <h1>Επεξεργασία Έλεγχων Προόδου (CSV)</h1>
+    <div class="page-header">
+        <h1>Επεξεργασία Έλεγχων Προόδου (CSV)</h1>
+        <button type="button" id="infoBtn" class="info-btn" title="Πληροφορίες εφαρμογής" aria-label="Πληροφορίες εφαρμογής">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+        </button>
+    </div>
 
     <div class="controls">
         <label>1. Ανέβασε το αρχείο CSV:</label>
@@ -336,12 +926,36 @@
             <option value="utf-8">UTF-8</option>
         </select><br>
 
-        <div class="checkbox-group">
-            <label><strong>3. Επίλεξε Περιόδους προς εμφάνιση:</strong></label>
-            <input type="checkbox" id="termA" value="A"> <label for="termA">Α' Τρίμηνο</label>
-            <input type="checkbox" id="termB" value="B"> <label for="termB">Β' Τρίμηνο</label>
-            <input type="checkbox" id="termC" value="C" checked> <label for="termC">Γ' Τρίμηνο</label>
-            <input type="checkbox" id="termMO" value="MO" checked> <label for="termMO">Μέσος Όρος (Γ.Μ.Ο.)</label>
+        <div class="checkbox-group" id="termSelectorGroup">
+            <div class="term-selector-header">
+                <label><strong>3. Επίλεξε Περιόδους προς εμφάνιση:</strong></label>
+                <span class="term-guide-badge" id="termGuideBadge" aria-live="polite">
+                    <span class="term-guide-dot" aria-hidden="true"></span>
+                    <span id="termGuideText"></span>
+                </span>
+            </div>
+            <div class="term-options-row">
+                <span class="term-chip" data-term="A">
+                    <input type="checkbox" id="termA" value="A" autocomplete="off">
+                    <label for="termA">Α' Τρίμηνο</label>
+                    <span class="term-data-dot" aria-hidden="true"></span>
+                </span>
+                <span class="term-chip" data-term="B">
+                    <input type="checkbox" id="termB" value="B" autocomplete="off">
+                    <label for="termB">Β' Τρίμηνο</label>
+                    <span class="term-data-dot" aria-hidden="true"></span>
+                </span>
+                <span class="term-chip" data-term="C">
+                    <input type="checkbox" id="termC" value="C" checked autocomplete="off">
+                    <label for="termC">Γ' Τρίμηνο</label>
+                    <span class="term-data-dot" aria-hidden="true"></span>
+                </span>
+                <span class="term-chip" data-term="MO">
+                    <input type="checkbox" id="termMO" value="MO" checked autocomplete="off">
+                    <label for="termMO">Μέσος Όρος (Γ.Μ.Ο.)</label>
+                    <span class="term-data-dot" aria-hidden="true"></span>
+                </span>
+            </div>
             
             <div class="sub-options" id="fractionalMoContainer" style="display: none;">
                 <input type="checkbox" id="calcFractionalMO" checked> 
@@ -354,6 +968,13 @@
         <button id="resetBtn">Επαναφορά Σελίδας</button>
         <button id="exportBtn">Εξαγωγή σε νέο CSV (Excel)</button>
         <button id="printBtn">Αποθήκευση σε PDF (A4 Landscape)</button>
+        <div class="print-mode-wrapper" id="printModeWrapper" style="display: none;">
+            <label for="printModeSelect" class="print-mode-label">Εκτύπωση:</label>
+            <select id="printModeSelect" class="print-mode-select" title="Επιλέξτε έγχρωμη υψηλής αντίθεσης ή ασπρόμαυρη λειτουργία (B&W Laser)">
+                <option value="color">Έγχρωμη (Υψηλή Αντίθεση)</option>
+                <option value="bw">Ασπρόμαυρη (B&amp;W Laser)</option>
+            </select>
+        </div>
         <button id="aristouxoiBtn" disabled title="Διαθέσιμο μόνο για αριθμητική βαθμολογία (Ε'-ΣΤ' τάξεις)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
@@ -365,11 +986,12 @@
     <div class="dynamic-pdf-header" id="pdfHeaderBlock">
         <h2 id="pdfHeaderTitle">Κατάσταση Βαθμολογίας Μαθητών</h2>
         <p id="pdfHeaderDetails"></p>
+        <div class="pdf-legend" id="pdfLegend"></div>
     </div>
 
     <div id="tableContainer"></div>
 
-    <!-- ========== MODAL ========== -->
+    <!-- ========== MODAL: ΑΡΙΣΤΟΥΧΟΙ ========== -->
     <div class="modal-overlay" id="aristouxoiModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -395,15 +1017,101 @@
         </div>
     </div>
 
+    <!-- ========== MODAL: ΠΛΗΡΟΦΟΡΙΕΣ ΕΦΑΡΜΟΓΗΣ (INFO) ========== -->
+    <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalHeading">
+        <div class="modal-box info-modal-box">
+            <div class="modal-header info-modal-header">
+                <h2 id="infoModalHeading">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Πληροφορίες Εφαρμογής
+                </h2>
+                <span class="info-version-badge" id="infoModalVersionBadge"></span>
+            </div>
+            <div class="modal-body">
+                <h3 class="info-app-title" id="infoAppTitle"></h3>
+                <p class="info-description" id="infoAppDescription"></p>
+                <div class="info-meta-grid" id="infoMetaGrid"></div>
+                <p class="info-privacy-box" id="infoAppPrivacy"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="infoModalCloseBtn">Κλείσιμο</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL: ΕΙΔΟΠΟΙΗΣΕΙΣ / ΠΡΟΕΙΔΟΠΟΙΗΣΕΙΣ ========== -->
+    <div class="modal-overlay" id="noticeModal" role="alertdialog" aria-modal="true" aria-labelledby="noticeModalTitle" aria-describedby="noticeModalMessage">
+        <div class="modal-box notice-modal-box">
+            <div class="modal-header notice-modal-header" id="noticeModalHeader">
+                <h2 id="noticeModalTitle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span id="noticeModalTitleText">Προσοχή</span>
+                </h2>
+            </div>
+            <div class="modal-body">
+                <p class="notice-modal-message" id="noticeModalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="noticeModalCloseBtn">Εντάξει</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        /* ============================================================================
+         * ΠΛΗΡΟΦΟΡΙΕΣ ΕΦΑΡΜΟΓΗΣ — ΚΑΡΦΩΤΕΣ ΡΥΘΜΙΣΕΙΣ (APP INFO CONFIGURATION)
+         * ----------------------------------------------------------------------------
+         * Αλλάξτε ελεύθερα τις παρακάτω τιμές μέσα στο const APP_INFO.
+         * Εμφανίζονται αυτόματα όταν ο χρήστης πατάει το κουμπί πληροφοριών (i).
+         * - title            : Ο επίσημος τίτλος της εφαρμογής
+         * - version          : Η τρέχουσα έκδοση (π.χ. '2.2.0')
+         * - releaseDate      : Ημερομηνία ενημέρωσης (αφήστε κενό "" για απόκρυψη)
+         * - programArchitect : Αρχιτέκτονας εφαρμογής (αφήστε κενό "" για απόκρυψη)
+         * - author           : Σχολική Μονάδα / Υπεύθυνος (αφήστε κενό "" για απόκρυψη)
+         * - description      : Περιγραφή σκοπού της εφαρμογής
+         * - privacyNote      : Σημείωση ασφάλειας & τοπικής επεξεργασίας (GDPR)
+         * ============================================================================ */
+        const APP_INFO = {
+            title: 'Επεξεργασία Ελέγχων Προόδου (MySchool → Μητρώο)',
+            version: '2.2.0',
+            releaseDate: 'Δεκέμβριος 2026',
+            programArchitect: 'George Petrakis',
+            author: '', // Προαιρετικό: π.χ. 'Β΄ Αρσάκειο Δημοτικό Σχολείο Ψυχικού'
+            description: 'Εφαρμογή μετασχηματισμού αρχείων CSV από το MySchool σε συγκεντρωτικούς, ευανάγνωστους πίνακες για εύκολη καταχώριση στον χειρόγραφο τόμο Μητρώου με σημαντική εξοικονόμηση χαρτιού, καθώς και αυτόματο υπολογισμό Κλασματικού Μ.Ο. για την επιλογή σημαιοφόρων.',
+            privacyNote: 'Ασφάλεια & GDPR: Όλα τα δεδομένα επεξεργάζονται αποκλειστικά τοπικά στον browser σας (100% client-side). Κανένα στοιχείο μαθητή δεν αποστέλλεται σε server και δεν αποθηκεύεται.'
+        };
+        /* ============================================================================ */
+
         let studentsData = [];
         let coursesList = [];
         let sectionsList = [];
-        let currentGradeClass = ""; 
-        let isNumericalGrading = false; 
+        let currentGradeClass = "";
+        let currentSchoolYear = "";
+        let isNumericalGrading = false;
+        let lastLoadedFile = null;
 
         let currentAristouxoi = [];
         let currentAristouxoiSection = "";
+
+        /* Κατάσταση διαθεσιμότητας περιόδων του φορτωμένου CSV */
+        let availableTermsMap = { A: false, B: false, C: false, MO: false };
+        let hasLoadedCSV = false;
+        let userHasConfirmedTerms = false;
+
+        const TERM_LABELS_SHORT = {
+            A: "Α' Τρίμηνο",
+            B: "Β' Τρίμηνο",
+            C: "Γ' Τρίμηνο",
+            MO: "Μ.Ο."
+        };
 
         const dropZone    = document.getElementById('dropZone');
         const fileInput   = document.getElementById('csvFileInput');
@@ -413,6 +1121,225 @@
 
         const ICON_UPLOAD = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>';
         const ICON_CHECK  = '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>';
+
+        /* ========== INFO MODAL LOGIC ========== */
+        function populateInfoModal() {
+            document.getElementById('infoModalVersionBadge').textContent = 'v' + APP_INFO.version;
+            document.getElementById('infoAppTitle').textContent = APP_INFO.title;
+            document.getElementById('infoAppDescription').textContent = APP_INFO.description;
+
+            const metaGrid = document.getElementById('infoMetaGrid');
+            metaGrid.innerHTML = '';
+
+            const metaItems = [
+                { label: 'Program Architect:', value: APP_INFO.programArchitect },
+                { label: 'Έκδοση:', value: APP_INFO.version },
+                { label: 'Ημερομηνία:', value: APP_INFO.releaseDate },
+                { label: 'Υπεύθυνος / Μονάδα:', value: APP_INFO.author }
+            ];
+
+            metaItems.forEach(item => {
+                if (!item.value || !item.value.trim()) return;
+                const lbl = document.createElement('div');
+                lbl.className = 'info-meta-label';
+                lbl.textContent = item.label;
+                const val = document.createElement('div');
+                val.className = 'info-meta-value';
+                val.textContent = item.value;
+                metaGrid.appendChild(lbl);
+                metaGrid.appendChild(val);
+            });
+
+            const privacyEl = document.getElementById('infoAppPrivacy');
+            if (APP_INFO.privacyNote && APP_INFO.privacyNote.trim()) {
+                privacyEl.textContent = APP_INFO.privacyNote;
+                privacyEl.style.display = 'block';
+            } else {
+                privacyEl.style.display = 'none';
+            }
+        }
+
+        function openInfoModal() {
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        function showNoticeModal(title, message, variant = 'warning') {
+            const modalEl = document.getElementById('noticeModal');
+            const headerEl = document.getElementById('noticeModalHeader');
+            const closeBtn = document.getElementById('noticeModalCloseBtn');
+            const isError = variant === 'error';
+
+            document.getElementById('noticeModalTitleText').textContent = title;
+            document.getElementById('noticeModalMessage').textContent = message;
+            headerEl.classList.toggle('is-error', isError);
+            closeBtn.classList.toggle('is-error', isError);
+            modalEl.style.display = 'flex';
+            closeBtn.focus();
+        }
+
+        function closeNoticeModal() {
+            document.getElementById('noticeModal').style.display = 'none';
+        }
+
+        populateInfoModal();
+        document.getElementById('infoBtn').addEventListener('click', openInfoModal);
+        document.getElementById('infoModalCloseBtn').addEventListener('click', closeInfoModal);
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeInfoModal();
+        });
+        document.getElementById('noticeModalCloseBtn').addEventListener('click', closeNoticeModal);
+        document.getElementById('noticeModal').addEventListener('click', function(e) {
+            if (e.target === this) closeNoticeModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('noticeModal').style.display === 'flex') closeNoticeModal();
+                if (document.getElementById('infoModal').style.display === 'flex') closeInfoModal();
+                if (document.getElementById('aristouxoiModal').style.display === 'flex') closeAristouxoiModal();
+            }
+        });
+
+        /* ========== ΑΥΤΟΜΑΤΗ ΑΝΙΧΝΕΥΣΗ ΤΡΙΜΗΝΩΝ & ΟΠΤΙΚΗ ΕΝΔΕΙΞΗ "ΑΝΑΣΑΣ" ========== */
+        function detectAvailableTerms() {
+            const found = { A: false, B: false, C: false, MO: false };
+            studentsData.forEach(student => {
+                for (let course in student.grades) {
+                    ['A', 'B', 'C', 'MO'].forEach(key => {
+                        const val = student.grades[course][key];
+                        if (val && val !== '-' && val !== '---') {
+                            found[key] = true;
+                        }
+                    });
+                }
+            });
+            return found;
+        }
+
+        function autoSelectAvailableTerms() {
+            availableTermsMap = detectAvailableTerms();
+            hasLoadedCSV = studentsData.length > 0;
+            userHasConfirmedTerms = false;
+
+            const termAEl  = document.getElementById('termA');
+            const termBEl  = document.getElementById('termB');
+            const termCEl  = document.getElementById('termC');
+            const termMOEl = document.getElementById('termMO');
+
+            const { A, B, C, MO } = availableTermsMap;
+
+            if (A && !B && !C && !MO) {
+                /* Μόνο Α' Τρίμηνο στο αρχείο -> επιλογή μόνο Α' Τριμήνου */
+                termAEl.checked  = true;
+                termBEl.checked  = false;
+                termCEl.checked  = false;
+                termMOEl.checked = false;
+            } else if (B && !C && !MO) {
+                /* Δεδομένα έως Β' Τρίμηνο -> επιλογή Β' Τριμήνου */
+                termAEl.checked  = false;
+                termBEl.checked  = true;
+                termCEl.checked  = false;
+                termMOEl.checked = false;
+            } else if (C && MO) {
+                /* Δεδομένα τέλους χρονιάς (Γ' Τρίμηνο + Γ.Μ.Ο.) -> επιλογή Γ' + Μ.Ο. */
+                termAEl.checked  = false;
+                termBEl.checked  = false;
+                termCEl.checked  = true;
+                termMOEl.checked = true;
+            } else if (C && !MO) {
+                /* Δεδομένα έως Γ' Τρίμηνο χωρίς στήλη Μ.Ο. -> επιλογή μόνο Γ' Τριμήνου */
+                termAEl.checked  = false;
+                termBEl.checked  = false;
+                termCEl.checked  = true;
+                termMOEl.checked = false;
+            } else if (MO && !A && !B && !C) {
+                termAEl.checked  = false;
+                termBEl.checked  = false;
+                termCEl.checked  = false;
+                termMOEl.checked = true;
+            }
+
+            updateTermSelectionVisuals();
+        }
+
+        function updateTermSelectionVisuals() {
+            const groupEl   = document.getElementById('termSelectorGroup');
+            const badgeEl   = document.getElementById('termGuideBadge');
+            const badgeText = document.getElementById('termGuideText');
+            const chips     = document.querySelectorAll('#termSelectorGroup .term-chip');
+
+            const checkedKeys = [];
+            chips.forEach(chip => {
+                const key = chip.getAttribute('data-term');
+                const cb  = chip.querySelector('input[type="checkbox"]');
+                const isChecked = cb && cb.checked;
+                if (isChecked) checkedKeys.push(key);
+
+                chip.classList.toggle('is-checked', isChecked);
+
+                if (hasLoadedCSV) {
+                    const hasData = !!availableTermsMap[key];
+                    chip.classList.toggle('has-data', hasData);
+                    chip.classList.toggle('no-data', !hasData);
+                    chip.title = hasData
+                        ? `Υπάρχουν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`
+                        : `Δεν βρέθηκαν βαθμοί στο αρχείο για: ${TERM_LABELS_SHORT[key]}`;
+                } else {
+                    chip.classList.remove('has-data', 'no-data');
+                    chip.removeAttribute('title');
+                }
+            });
+
+            if (!hasLoadedCSV) {
+                groupEl.classList.remove('term-breathe-guide', 'term-breathe-alert');
+                badgeEl.classList.remove('visible');
+                return;
+            }
+
+            const availableKeys = ['A', 'B', 'C', 'MO'].filter(k => availableTermsMap[k]);
+            const availableListText = availableKeys.map(k => TERM_LABELS_SHORT[k]).join(', ');
+            const hasEmptySelection = checkedKeys.length === 0;
+            const hasSelectedWithoutData = checkedKeys.some(k => !availableTermsMap[k]);
+
+            badgeEl.classList.add('visible');
+
+            if (hasEmptySelection) {
+                groupEl.classList.remove('term-breathe-guide');
+                groupEl.classList.add('term-breathe-alert');
+                badgeText.textContent = availableKeys.length > 0
+                    ? `Επιλέξτε περίοδο • Διαθέσιμα στο αρχείο: ${availableListText}`
+                    : 'Επιλέξτε τουλάχιστον μία περίοδο';
+            } else if (hasSelectedWithoutData) {
+                groupEl.classList.remove('term-breathe-guide');
+                groupEl.classList.add('term-breathe-alert');
+                badgeText.textContent = availableKeys.length > 0
+                    ? `Επιλεγμένη περίοδος χωρίς βαθμούς • Διαθέσιμα: ${availableListText}`
+                    : 'Η επιλεγμένη περίοδος δεν περιέχει βαθμούς στο αρχείο';
+            } else {
+                groupEl.classList.remove('term-breathe-alert');
+                if (!userHasConfirmedTerms) {
+                    groupEl.classList.add('term-breathe-guide');
+                    badgeText.textContent = availableKeys.length > 1
+                        ? `Διαθέσιμα: ${availableListText} • Επιλέξτε το τρίμηνο που σας ενδιαφέρει`
+                        : `Αυτόματη επιλογή: ${availableListText} • Επιβεβαιώστε ή αλλάξτε`;
+                } else {
+                    groupEl.classList.remove('term-breathe-guide');
+                    badgeText.textContent = availableKeys.length > 1
+                        ? `Διαθέσιμα στο αρχείο: ${availableListText}`
+                        : `Διαθέσιμο στο αρχείο: ${availableListText}`;
+                }
+            }
+        }
+
+        function onUserTermSelectionChange() {
+            userHasConfirmedTerms = true;
+            updateTermSelectionVisuals();
+            renderTable();
+        }
+        /* ========================================================================= */
 
         function isCSV(file) {
             if (!file) return false;
@@ -437,29 +1364,60 @@
             dropIcon.innerHTML = ICON_CHECK;
         }
 
-        function handleFile(file) {
+        function decodeCSVBuffer(buffer, forcedEncoding) {
+            const bytes = new Uint8Array(buffer);
+            let detectedEncoding = forcedEncoding || '';
+
+            if (!detectedEncoding) {
+                const hasUtf8Bom = bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+                if (hasUtf8Bom) {
+                    detectedEncoding = 'utf-8';
+                } else {
+                    try {
+                        const utf8Text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                        if (/[\u0370-\u03FF]/.test(utf8Text)) {
+                            detectedEncoding = 'utf-8';
+                        } else {
+                            const win1253Text = new TextDecoder('windows-1253').decode(bytes);
+                            detectedEncoding = /[\u0370-\u03FF]/.test(win1253Text) ? 'windows-1253' : 'utf-8';
+                        }
+                    } catch (err) {
+                        /* Μη έγκυρες ακολουθίες UTF-8 -> αρχείο Windows-1253 (ANSI Ελληνικά) */
+                        detectedEncoding = 'windows-1253';
+                    }
+                }
+                const encSelect = document.getElementById('encodingSelect');
+                if (encSelect) encSelect.value = detectedEncoding;
+            }
+
+            const text = new TextDecoder(detectedEncoding).decode(bytes);
+            return { text, encoding: detectedEncoding };
+        }
+
+        function handleFile(file, forcedEncoding) {
             if (!isCSV(file)) {
-                alert('Παρακαλώ ανέβασε αρχείο CSV.\n\nΑρχείο που επιλέχθηκε: ' + (file ? file.name : '(κανένα)'));
+                showNoticeModal('Μη έγκυρο αρχείο', 'Παρακαλώ ανέβασε αρχείο CSV.\n\nΑρχείο που επιλέχθηκε: ' + (file ? file.name : '(κανένα)'), 'error');
                 resetDropZoneUI();
                 return;
             }
+            lastLoadedFile = file;
             setDropZoneFileUI(file.name);
 
-            const encoding = document.getElementById('encodingSelect').value;
             const reader = new FileReader();
 
             reader.onload = function(e) {
-                const text = e.target.result;
-                parseCSVText(text);         
+                const { text } = decodeCSVBuffer(e.target.result, forcedEncoding);
+                parseCSVText(text);
+                autoSelectAvailableTerms();
                 renderSectionFilters();     
                 renderTable();
                 updateAristouxoiBtnState();
             };
             reader.onerror = function() {
-                alert('Σφάλμα ανάγνωσης αρχείου.');
+                showNoticeModal('Σφάλμα ανάγνωσης', 'Σφάλμα ανάγνωσης αρχείου.', 'error');
                 resetDropZoneUI();
             };
-            reader.readAsText(file, encoding);
+            reader.readAsArrayBuffer(file);
         }
 
         fileInput.addEventListener('change', function(e) {
@@ -487,14 +1445,17 @@
         });
 
         document.getElementById('encodingSelect').addEventListener('change', function() {
-            if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+            const activeFile = lastLoadedFile || (fileInput.files && fileInput.files[0]);
+            if (activeFile) handleFile(activeFile, this.value);
         });
 
-        document.getElementById('termA').addEventListener('change', renderTable);
-        document.getElementById('termB').addEventListener('change', renderTable);
-        document.getElementById('termC').addEventListener('change', renderTable);
-        document.getElementById('termMO').addEventListener('change', renderTable);
+        document.getElementById('termA').addEventListener('change', onUserTermSelectionChange);
+        document.getElementById('termB').addEventListener('change', onUserTermSelectionChange);
+        document.getElementById('termC').addEventListener('change', onUserTermSelectionChange);
+        document.getElementById('termMO').addEventListener('change', onUserTermSelectionChange);
         document.getElementById('calcFractionalMO').addEventListener('change', renderTable);
+
+        updateTermSelectionVisuals();
 
         document.getElementById('exportBtn').addEventListener('click', exportToCSV);
         document.getElementById('printBtn').addEventListener('click', () => { window.print(); });
@@ -507,11 +1468,27 @@
             if (e.target === this) closeAristouxoiModal();
         });
 
+        /* Ενοποίηση υποτμημάτων MySchool στο βασικό τμήμα (π.χ. "Δ2-ΤΠΕ-ΜΥΤΑΚΙΔΗ" -> "Δ2", "ΣΤ1-ΤΠΕ" -> "ΣΤ1") */
+        function normalizeSectionName(rawSection) {
+            if (!rawSection) return '';
+            const trimmed = rawSection.trim();
+            const numberedMatch = trimmed.match(/^([Α-Ωα-ωΆ-Ώά-ώA-Za-z]+['΄’]?\s*\d+)(?=[\s\-–—_/(\[]|$)/);
+            if (numberedMatch) {
+                return numberedMatch[1].replace(/\s+/g, '');
+            }
+            const parts = trimmed.split(/[\-–—_/(\[]/);
+            if (parts.length > 1 && parts[1].trim().length > 1) {
+                return parts[0].trim() || trimmed;
+            }
+            return trimmed;
+        }
+
         function parseCSVText(text) {
             const lines = text.split(/\r?\n/);
             studentsData = [];
             coursesList = [];
-            currentGradeClass = ""; 
+            currentGradeClass = "";
+            currentSchoolYear = "";
             let sectionsSet = new Set();
             let currentStudent = null;
             let coursesSet = new Set();
@@ -521,6 +1498,19 @@
                 let cols = lines[i].split(';');
                 let rawCol0 = cols[0] ? cols[0].replace(/"/g, '').trim() : '';
                 let lowerCol0 = rawCol0.toLowerCase();
+
+                if (!currentSchoolYear) {
+                    const syIdx = cols.findIndex(c => c.replace(/"/g, '').trim().toLowerCase().includes('σχολικό έτος'));
+                    if (syIdx !== -1) {
+                        for (let j = syIdx + 1; j < cols.length; j++) {
+                            const syVal = cols[j] ? cols[j].replace(/"/g, '').trim() : '';
+                            if (syVal) {
+                                currentSchoolYear = syVal;
+                                break;
+                            }
+                        }
+                    }
+                }
 
                 if (lowerCol0.includes('αρ. μητρώου')) {
                     if (currentStudent) studentsData.push(currentStudent);
@@ -537,7 +1527,8 @@
                     if (cls) currentGradeClass = cls; 
                 } else if (lowerCol0.startsWith('τμήμα')) { 
                     if(currentStudent) {
-                        let sec = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                        let rawSec = cols[1] ? cols[1].replace(/"/g, '').trim() : '';
+                        let sec = normalizeSectionName(rawSec);
                         currentStudent.section = sec;
                         if (sec) sectionsSet.add(sec);
                     }
@@ -646,21 +1637,47 @@
             btn.title = 'Εμφάνιση των αριστούχων μαθητών για τη σημαία (απαιτεί επιλογή ενός τμήματος)';
         }
 
-        function getGradeStyle(grade) {
+        function getGradeClass(grade) {
             if (!grade) return '';
             let val = grade.trim().toUpperCase();
-            if (val === 'Β' || val === 'B') return 'background-color: #fff3cd !important; color: #856404; font-weight: bold;';
-            if (val === 'Γ' || val === 'C') return 'background-color: #f8d7da !important; color: #721c24; font-weight: bold;';
+            if (val === 'Β' || val === 'B') return 'grade-B';
+            if (val === 'Γ' || val === 'C') return 'grade-C';
             let num = parseInt(val, 10);
             if (!isNaN(num)) {
-                if (num === 5) return 'background-color: #f8cecc !important; font-weight: bold;';
-                if (num === 6) return 'background-color: #fde5d4 !important; font-weight: bold;';
-                if (num === 7) return 'background-color: #fff2cc !important; font-weight: bold;';
-                if (num === 8) return 'background-color: #d5e8d4 !important; font-weight: bold;';
-                if (num === 9) return 'background-color: #b1dfbb !important; font-weight: bold;';
+                if (num === 5) return 'grade-5';
+                if (num === 6) return 'grade-6';
+                if (num === 7) return 'grade-7';
+                if (num === 8) return 'grade-8';
+                if (num === 9) return 'grade-9';
             }
             return '';
         }
+
+        function renderPdfLegend() {
+            const legendEl = document.getElementById('pdfLegend');
+            if (!legendEl) return;
+
+            if (isNumericalGrading) {
+                legendEl.innerHTML =
+                    '<span class="pdf-legend-title">Υπόμνημα:</span>' +
+                    '<span class="legend-item"><span class="grade-badge">10</span><span class="legend-plain-note">(λευκό)</span></span>' +
+                    '<span class="legend-item grade-9"><span class="grade-badge">9</span></span>' +
+                    '<span class="legend-item grade-8"><span class="grade-badge">8</span></span>' +
+                    '<span class="legend-item grade-7"><span class="grade-badge">7</span></span>' +
+                    '<span class="legend-item grade-6"><span class="grade-badge">6</span></span>' +
+                    '<span class="legend-item grade-5"><span class="grade-badge">5</span></span>';
+            } else {
+                legendEl.innerHTML =
+                    '<span class="pdf-legend-title">Υπόμνημα:</span>' +
+                    '<span class="legend-item"><span class="grade-badge">Α</span><span class="legend-plain-note">(λευκό)</span></span>' +
+                    '<span class="legend-item grade-B"><span class="grade-badge">Β</span></span>' +
+                    '<span class="legend-item grade-C"><span class="grade-badge">Γ</span></span>';
+            }
+        }
+
+        document.getElementById('printModeSelect').addEventListener('change', function() {
+            document.body.classList.toggle('print-mode-bw', this.value === 'bw');
+        });
 
         function getSelectedTerms() {
             let terms = [];
@@ -723,6 +1740,7 @@
                 document.getElementById('pdfHeaderBlock').style.display = 'none';
                 document.getElementById('exportBtn').style.display = 'none';
                 document.getElementById('printBtn').style.display = 'none';
+                document.getElementById('printModeWrapper').style.display = 'none';
                 return;
             }
 
@@ -731,14 +1749,17 @@
                 document.getElementById('pdfHeaderBlock').style.display = 'none';
                 document.getElementById('exportBtn').style.display = 'none';
                 document.getElementById('printBtn').style.display = 'none';
+                document.getElementById('printModeWrapper').style.display = 'none';
                 return;
             }
 
             document.getElementById('pdfHeaderBlock').style.display = 'block';
             document.getElementById('pdfHeaderTitle').innerText = `Κατάσταση Βαθμολογίας Μαθητών - Τάξη ${currentGradeClass || '-'}`;
+            let schoolYearPart = currentSchoolYear ? `<strong>Σχολικό Έτος:</strong> ${currentSchoolYear} | ` : '';
             let sectionsTxt = (selectedSections.length === sectionsList.length) ? "Όλα τα τμήματα" : selectedSections.join(', ');
             let periodsTxt = terms.map(t => t.label).join(' & ');
-            document.getElementById('pdfHeaderDetails').innerHTML = `<strong>Τμήμα(τα):</strong> ${sectionsTxt} | <strong>Περίοδος Εμφάνισης:</strong> ${periodsTxt}`;
+            document.getElementById('pdfHeaderDetails').innerHTML = `${schoolYearPart}<strong>Τμήμα(τα):</strong> ${sectionsTxt} | <strong>Περίοδος Εμφάνισης:</strong> ${periodsTxt}`;
+            renderPdfLegend();
 
             let html = '<table id="resultsTable"><thead><tr>';
             html += '<th>Α/Α</th><th>Αρ. Μητρώου</th><th class="text-left">Επώνυμο</th><th class="text-left">Όνομα</th>';
@@ -760,8 +1781,12 @@
 
                     coursesList.forEach(course => {
                         let grade = student.grades[course] ? student.grades[course][termObj.key] : '';
-                        let style = getGradeStyle(grade);
-                        html += `<td style="${style}">${grade}</td>`;
+                        let gradeCls = getGradeClass(grade);
+                        if (gradeCls) {
+                            html += `<td class="grade-cell ${gradeCls}"><span class="grade-badge">${grade}</span></td>`;
+                        } else {
+                            html += `<td class="grade-cell">${grade}</td>`;
+                        }
                     });
 
                     if (displayFractionalColumn) {
@@ -783,6 +1808,7 @@
             document.getElementById('tableContainer').innerHTML = html;
             document.getElementById('exportBtn').style.display = 'inline-block';
             document.getElementById('printBtn').style.display = 'inline-block';
+            document.getElementById('printModeWrapper').style.display = 'inline-flex';
         }
 
         /* ========== ΑΡΙΣΤΟΥΧΟΙ ========== */
@@ -794,11 +1820,11 @@
             secBoxes.forEach(box => { if (box.checked) selectedSections.push(box.value); });
 
             if (selectedSections.length === 0) {
-                alert('⚠️ Παρακαλώ επιλέξτε τουλάχιστον ένα τμήμα.');
+                showNoticeModal('Επιλογή Τμήματος', 'Παρακαλώ επιλέξτε τουλάχιστον ένα τμήμα.', 'warning');
                 return;
             }
             if (selectedSections.length !== 1) {
-                alert('⚠️ Η λειτουργία "Εμφάνιση Αριστούχων για Σημαία" απαιτεί να είναι επιλεγμένο ΑΚΡΙΒΩΣ ΕΝΑ τμήμα.\n\nΠαρακαλώ αποεπιλέξτε τα υπόλοιπα τμήματα και δοκιμάστε ξανά.');
+                showNoticeModal('Απαιτείται Ένα Τμήμα', 'Η λειτουργία «Εμφάνιση Αριστούχων για Σημαία» απαιτεί να είναι επιλεγμένο ΑΚΡΙΒΩΣ ΕΝΑ τμήμα.\n\nΠαρακαλώ αποεπιλέξτε τα υπόλοιπα τμήματα (στο Βήμα 4) και δοκιμάστε ξανά.', 'warning');
                 return;
             }
 
@@ -813,7 +1839,7 @@
             }).filter(s => s.count > 0);  /* Εξαίρεση μαθητών χωρίς κανένα βαθμό */
 
             if (studentsWithAvg.length === 0) {
-                alert('Δεν βρέθηκαν μαθητές με αριθμητική βαθμολογία στο επιλεγμένο τμήμα.');
+                showNoticeModal('Δεν βρέθηκαν βαθμολογίες Μ.Ο.', 'Δεν βρέθηκαν μαθητές με αριθμητική βαθμολογία Γ.Μ.Ο. στο επιλεγμένο τμήμα.', 'warning');
                 return;
             }
 
@@ -979,7 +2005,7 @@
                 document.execCommand('copy');
                 onSuccess();
             } catch (err) {
-                alert('Αδυναμία αντιγραφής. Παρακαλώ αντιγράψτε χειροκίνητα.');
+                showNoticeModal('Αδυναμία αντιγραφής', 'Αδυναμία αντιγραφής στο Clipboard. Παρακαλώ αντιγράψτε χειροκίνητα.', 'error');
             }
             document.body.removeChild(textarea);
         }
